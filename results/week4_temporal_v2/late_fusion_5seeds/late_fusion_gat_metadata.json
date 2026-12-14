@@ -1,0 +1,93 @@
+{
+  "alpha_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "created_utc": "2026-11-06T23:27:55.247175+00:00",
+  "device": "cuda",
+  "experiment": "RF AF + GAT AF late fusion; stability across existing five GAT checkpoints",
+  "exploratory_post_hoc": true,
+  "gat_checkpoints": {
+    "100": "checkpoints\\week4_temporal_v2\\AF_gat_seed100.pt",
+    "2024": "checkpoints\\week4_temporal_v2\\AF_gat_seed2024.pt",
+    "42": "checkpoints\\week4_temporal_v2\\AF_gat_seed42.pt",
+    "777": "checkpoints\\week4_temporal_v2\\AF_gat_seed777.pt",
+    "999": "checkpoints\\week4_temporal_v2\\AF_gat_seed999.pt"
+  },
+  "paired_analysis": "Per-seed Fusion minus one fixed RF estimate on the same fixed Test set. GAT seeds vary; RF is not refit per seed, so paired deltas are correlated/descriptive, not independent paired trials.",
+  "rf_artifact": "results\\week4_temporal_v2\\late_fusion\\rf_af_seed42_reconstructed.joblib",
+  "rf_baseline_test_f1": 0.7876954109934443,
+  "rf_baseline_test_pr_auc": 0.7908847071488218,
+  "rf_is_fixed_across_gat_seeds": true,
+  "rf_was_retrained": false,
+  "seeds": [
+    42,
+    100,
+    2024,
+    777,
+    999
+  ],
+  "selected_validation_configs": [
+    {
+      "GAT_Threshold_Standalone_Validation": 0.54,
+      "GAT_Validation_F1_Standalone": 0.8112798264642083,
+      "GAT_Validation_PR_AUC_Standalone": 0.8853736502088939,
+      "Seed": 42,
+      "Selected_Alpha": 0.3,
+      "Selected_Threshold": 0.44000000000000006,
+      "Selected_Validation_F1": 0.9762845849802372,
+      "Selected_Validation_PR_AUC": 0.9911415478830192
+    },
+    {
+      "GAT_Threshold_Standalone_Validation": 0.4600000000000001,
+      "GAT_Validation_F1_Standalone": 0.8086785009861933,
+      "GAT_Validation_PR_AUC_Standalone": 0.8864817701344335,
+      "Seed": 100,
+      "Selected_Alpha": 0.2,
+      "Selected_Threshold": 0.44000000000000006,
+      "Selected_Validation_F1": 0.9762845849802372,
+      "Selected_Validation_PR_AUC": 0.9918909496337895
+    },
+    {
+      "GAT_Threshold_Standalone_Validation": 0.5200000000000001,
+      "GAT_Validation_F1_Standalone": 0.7944915254237288,
+      "GAT_Validation_PR_AUC_Standalone": 0.8678032399170522,
+      "Seed": 777,
+      "Selected_Alpha": 0.3,
+      "Selected_Threshold": 0.42000000000000004,
+      "Selected_Validation_F1": 0.9763313609467456,
+      "Selected_Validation_PR_AUC": 0.9910208744336614
+    },
+    {
+      "GAT_Threshold_Standalone_Validation": 0.5200000000000001,
+      "GAT_Validation_F1_Standalone": 0.8157099697885196,
+      "GAT_Validation_PR_AUC_Standalone": 0.8922491978457139,
+      "Seed": 999,
+      "Selected_Alpha": 0.05,
+      "Selected_Threshold": 0.38,
+      "Selected_Validation_F1": 0.9744094488188977,
+      "Selected_Validation_PR_AUC": 0.9924767827531544
+    },
+    {
+      "GAT_Threshold_Standalone_Validation": 0.44000000000000006,
+      "GAT_Validation_F1_Standalone": 0.7769784172661871,
+      "GAT_Validation_PR_AUC_Standalone": 0.8636233495775086,
+      "Seed": 2024,
+      "Selected_Alpha": 0.3,
+      "Selected_Threshold": 0.44000000000000006,
+      "Selected_Validation_F1": 0.9772502472799208,
+      "Selected_Validation_PR_AUC": 0.9904561049125017
+    }
+  ],
+  "selection_rule": "per seed, maximize Validation Illicit F1; ties by Validation PR-AUC, then smaller alpha; threshold is chosen on Validation using the project's fixed threshold grid",
+  "test_previously_observed": true,
+  "test_protocol": "After all per-seed alpha and threshold values were locked on Validation, score the fixed RF baseline and exactly one selected fusion per GAT seed; no unselected alpha tested on Test."
+}

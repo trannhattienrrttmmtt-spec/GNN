@@ -1,0 +1,51 @@
+{
+  "manifest_version": "phase6-web-v1.0",
+  "artifact_count": 9,
+  "artifacts": [
+    {
+      "relative_path": "benchmarks/system_benchmark.csv",
+      "size_bytes": 605,
+      "sha256": "1124ac5c445cf494af651715f4edae1e9ea1676356622eda0653491aa91be31b"
+    },
+    {
+      "relative_path": "reports/end_to_end_test_results.json",
+      "size_bytes": 618,
+      "sha256": "edd152cc2cac65dfe1c17c400fb018b5dbcad2253896f210bdd88bdf6c4cd14b"
+    },
+    {
+      "relative_path": "reports/live_monitoring_smoke_test.json",
+      "size_bytes": 5061,
+      "sha256": "2c1067b96b5a913ed99180ec5e208a59a69870b50fc988f69584f41418e8d156"
+    },
+    {
+      "relative_path": "reports/model_integrity_after_integration.json",
+      "size_bytes": 1452,
+      "sha256": "7830eb96f566964ddcd40120ef1e1701c128ae989ec2a3a823faa7b3dc11281a"
+    },
+    {
+      "relative_path": "reports/MONITORING_GUIDE.md",
+      "size_bytes": 1779,
+      "sha256": "eb5385f7e09914696346238e0744427ca7684cc153e6ac56bb2190bd7846a03f"
+    },
+    {
+      "relative_path": "reports/page_functionality_matrix.csv",
+      "size_bytes": 2021,
+      "sha256": "1c3a718669373b969a6ed2ea9d216ba95ddbdf5303ffd7a01e65a885d4725a8a"
+    },
+    {
+      "relative_path": "reports/phase6_report.md",
+      "size_bytes": 1396,
+      "sha256": "bbac31edc6a1e47bbbaccfc26313981c0ffe4cd3c5990f025f63597dec3012e3"
+    },
+    {
+      "relative_path": "reports/phase6_summary.json",
+      "size_bytes": 7554,
+      "sha256": "570375bd1b43e6f7e3f887b27b2e2c6b09948bb16f9ada3c2813558b0ca1c2ca"
+    },
+    {
+      "relative_path": "reports/USER_GUIDE.md",
+      "size_bytes": 2887,
+      "sha256": "71ed0c953a318a25b42e41c4b72097b38aa8ca78fa985828424389fcd2a5a8ad"
+    }
+  ]
+}

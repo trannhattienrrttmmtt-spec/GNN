@@ -1,0 +1,26 @@
+{
+  "gcn": {
+    "checkpoint": "checkpoints\\best_gnn_gcn.pt",
+    "seed": 100,
+    "feature_mode": "AF",
+    "val_f1": 0.77,
+    "threshold": 0.7000000000000001,
+    "selection_metric": "Validation F1"
+  },
+  "sage": {
+    "checkpoint": "checkpoints\\best_gnn_sage.pt",
+    "seed": 42,
+    "feature_mode": "AF",
+    "val_f1": 0.8345724907063197,
+    "threshold": 0.4600000000000001,
+    "selection_metric": "Validation F1"
+  },
+  "gat": {
+    "checkpoint": "checkpoints\\best_gnn_gat.pt",
+    "seed": 999,
+    "feature_mode": "AF",
+    "val_f1": 0.8120603015075377,
+    "threshold": 0.54,
+    "selection_metric": "Validation F1"
+  }
+}

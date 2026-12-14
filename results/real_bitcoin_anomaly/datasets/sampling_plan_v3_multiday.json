@@ -1,0 +1,74 @@
+{
+  "dataset_version": "bitcoin-mainnet-utxo-gad-v3.0-multiday",
+  "preregistered_rule": "7 multi-day windows spaced strictly by 288 blocks (~48h) from Pilot block 978723; consecutive whole blocks within W1..W6 + existing Pilot W7; zero value/fee/anomaly filtering.",
+  "windows": [
+    {
+      "window_id": "W1",
+      "day_offset": -12,
+      "intended_split": "train",
+      "blocks": [
+        976995,
+        976996
+      ]
+    },
+    {
+      "window_id": "W2",
+      "day_offset": -10,
+      "intended_split": "train",
+      "blocks": [
+        977283,
+        977284,
+        977285
+      ]
+    },
+    {
+      "window_id": "W3",
+      "day_offset": -8,
+      "intended_split": "train",
+      "blocks": [
+        977571,
+        977572
+      ]
+    },
+    {
+      "window_id": "W4",
+      "day_offset": -6,
+      "intended_split": "train",
+      "blocks": [
+        977859,
+        977860
+      ]
+    },
+    {
+      "window_id": "W5",
+      "day_offset": -4,
+      "intended_split": "train",
+      "blocks": [
+        978147,
+        978148
+      ]
+    },
+    {
+      "window_id": "W6",
+      "day_offset": -2,
+      "intended_split": "val",
+      "blocks": [
+        978435,
+        978436
+      ]
+    },
+    {
+      "window_id": "W7",
+      "day_offset": 0,
+      "intended_split": "test",
+      "blocks": [
+        978723,
+        978724,
+        978725
+      ]
+    }
+  ],
+  "phase2_original_preserved": true,
+  "phase2_original_db": "C:\\Users\\Admin\\Elliptic-GNN\\data\\bitcoin_live\\bitcoin_transactions.sqlite3",
+  "v3_extended_db": "C:\\Users\\Admin\\Elliptic-GNN\\results\\real_bitcoin_anomaly\\datasets\\bitcoin_mainnet_v3_multiday.sqlite3"
+}

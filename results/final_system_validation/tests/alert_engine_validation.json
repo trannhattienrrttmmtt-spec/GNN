@@ -1,0 +1,73 @@
+{
+  "thresholds_exact": {
+    "p95": 0.16509997844696028,
+    "p99": 0.3607673057913772,
+    "p99_5": 0.5484267255663862
+  },
+  "boundary_tests": [
+    {
+      "case": "below_p95",
+      "score": 0.1649999784469603,
+      "expected": "Below threshold",
+      "actual": "Below threshold",
+      "passed": true
+    },
+    {
+      "case": "equal_p95",
+      "score": 0.16509997844696028,
+      "expected": "Elevated anomaly",
+      "actual": "Elevated anomaly",
+      "passed": true
+    },
+    {
+      "case": "between_p95_p99",
+      "score": 0.26293364211916875,
+      "expected": "Elevated anomaly",
+      "actual": "Elevated anomaly",
+      "passed": true
+    },
+    {
+      "case": "equal_p99",
+      "score": 0.3607673057913772,
+      "expected": "High anomaly",
+      "actual": "High anomaly",
+      "passed": true
+    },
+    {
+      "case": "between_p99_p995",
+      "score": 0.45459701567888167,
+      "expected": "High anomaly",
+      "actual": "High anomaly",
+      "passed": true
+    },
+    {
+      "case": "equal_p995",
+      "score": 0.5484267255663862,
+      "expected": "Very high anomaly",
+      "actual": "Very high anomaly",
+      "passed": true
+    },
+    {
+      "case": "above_p995",
+      "score": 0.7984267255663862,
+      "expected": "Very high anomaly",
+      "actual": "Very high anomaly",
+      "passed": true
+    }
+  ],
+  "all_boundaries_passed": true,
+  "dedup_alert_count": 1,
+  "acknowledge_ok": true,
+  "dismiss_ok": true,
+  "explanation_worker_batch": {
+    "claimed": 1,
+    "completed": 1,
+    "failed": 0,
+    "latencies_ms": [
+      452.49
+    ]
+  },
+  "explanation_job_final_status": "COMPLETED",
+  "alert_explanation_final_status": "COMPLETED",
+  "status": "PASS"
+}

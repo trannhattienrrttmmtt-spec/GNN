@@ -1,0 +1,98 @@
+{
+  "bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+  "created_at_utc": "2026-12-06T16:33:19.745594+00:00",
+  "dataset_version": "bitcoin-mainnet-utxo-gad-v3.0-multiday",
+  "canonical_seed": 42,
+  "evaluated_seeds": [
+    42,
+    100,
+    777,
+    999,
+    2024
+  ],
+  "device_used": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "resource_usage": {
+    "total_phase4_runtime_seconds": 412.58,
+    "peak_python_heap_ram_mib": 215.57,
+    "peak_cuda_vram_mib": 478.83,
+    "test_target_nodes_scored": 9997
+  },
+  "canonical_artifacts": {
+    "feature_preprocessor_joblib": {
+      "path": "results\\real_bitcoin_anomaly\\models\\feature_preprocessor.joblib",
+      "sha256": "2d56d7cc8bdbded59ef0fcf3b122b8e5ffd5c59ab662cc1f50fab7f869271991",
+      "size_bytes": 2911
+    },
+    "isolation_forest_joblib": {
+      "path": "results\\real_bitcoin_anomaly\\models\\isolation_forest.joblib",
+      "sha256": "26770a533230ef23474cfc3a02909a2ae6bdef04ed9571436d72411c5e7192fe",
+      "size_bytes": 1912567
+    },
+    "mlp_autoencoder_pt": {
+      "path": "results\\real_bitcoin_anomaly\\models\\mlp_autoencoder.pt",
+      "sha256": "9b558a7c251e1d5f08a97a0e0e89731fa277cbc7e711f45550e11c4e60306e18",
+      "size_bytes": 43458
+    },
+    "graphsage_autoencoder_pt": {
+      "path": "results\\real_bitcoin_anomaly\\models\\graphsage_autoencoder.pt",
+      "sha256": "9c4ce8afc1278134087277478e9d67f415e7a13c59fd90a166b2041ff9408a5a",
+      "size_bytes": 59894
+    },
+    "anomaly_calibration_json": {
+      "path": "results\\real_bitcoin_anomaly\\models\\anomaly_calibration.json",
+      "sha256": "9d5bdf94b55ea86c1f64368e40765aa29c93401a55063025de290675bbfa8a70",
+      "size_bytes": 139588
+    },
+    "anomaly_scores_parquet": {
+      "path": "results\\real_bitcoin_anomaly\\predictions\\anomaly_scores.parquet",
+      "sha256": "63e82e4b5b8dd176bc23cbd2f0a470658a292886afca102e13cc12289758e7d5",
+      "size_bytes": 5893197
+    }
+  },
+  "graph_construction_policy": {
+    "edge_direction": "previous_transaction -> spending_transaction (strictly causal)",
+    "reverse_edges_allowed": false,
+    "intra_block_rule": "Allowed ONLY when source.tx_index_in_block < target.tx_index_in_block",
+    "stub_reference_policy": "Included as context sources with x_scaled=0, is_full_observed=0, obs_mask=0; never included in loss",
+    "coinbase_policy": "Excluded from UTXO-spending anomaly scoring (rejected cleanly by inference guard)",
+    "mempool_unconfirmed_policy": "Rejected by confirmed_block model; requires dedicated mempool_first_seen branch"
+  },
+  "inference_requirements": {
+    "required_observation_mode": "confirmed_block",
+    "required_active_features": [
+      "number_of_inputs",
+      "number_of_outputs",
+      "fee_sats",
+      "fee_rate_sat_vb",
+      "total_input_sats",
+      "total_output_sats",
+      "transaction_size_bytes",
+      "transaction_weight_wu",
+      "vsize_vb",
+      "has_segwit_witness",
+      "distinct_prev_tx_count",
+      "avg_input_sats",
+      "std_input_sats",
+      "max_input_sats",
+      "min_input_sats",
+      "avg_output_sats",
+      "std_output_sats",
+      "max_output_sats",
+      "min_output_sats",
+      "fee_to_input_ratio",
+      "input_to_output_count_ratio",
+      "op_return_output_count",
+      "rbf_signaled",
+      "locktime_nonzero",
+      "observed_utxo_in_degree_at_cutoff",
+      "observed_ancestor_2hop_count_at_cutoff"
+    ],
+    "feature_schema_sha256": "8a18836f7335907e2540a4f6ba3a12a72bb0bccfd7f91c7a1cbbe4956f7f1260"
+  },
+  "known_limitations": [
+    "Unsupervised anomaly scores quantify statistical/structural rarity relative to historical Bitcoin Mainnet blocks, NOT illicit/AML probability.",
+    "Train split is an unlabeled empirical reference period and is not guaranteed free of illicit activity.",
+    "External UTXO parents prior to the sampled block window are represented as stub_reference nodes unless explicitly fetched."
+  ]
+}

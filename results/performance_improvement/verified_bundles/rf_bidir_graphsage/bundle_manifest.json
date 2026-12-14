@@ -1,0 +1,55 @@
+{
+  "bundle_id": "rf_bidir_graphsage-5ed70f6a8e7b4925",
+  "bundle_type": "08_Fusion_RF_GraphSAGE_Improved",
+  "bundle_title": "Pairwise Fusion (RF_Tuned + BiDir-GraphSAGE Improved)",
+  "scientific_selection_role": "HIGHEST_OBSERVED_TEST_F1_POSTHOC (Rank #6/16 overall, #5/13 std-thresh on Val F1 = 0.9807 ± 0.0006)",
+  "created_at_utc": "2026-12-03T04:04:33.355652+00:00",
+  "seeds": [
+    42,
+    100,
+    777,
+    999,
+    2024
+  ],
+  "feature_protocol": {
+    "source_mode": "AF (166 cols)",
+    "dropped_col_0": "time_step",
+    "input_dim": 165,
+    "feature_names_first_last": [
+      "f_0",
+      "f_164"
+    ],
+    "scaler_fit_split": "Train labeled (time_step 1..30, n=26905)",
+    "tabular_transform": "StandardScaler",
+    "gnn_transform": "StandardScaler -> 5.0 * arcsinh(z / 5.0)",
+    "gnn_architecture": "DirectionalResGNN(arch='sage', hidden=128, bidirectional=True, use_residual=False, dropout=0.35, loss='ce(w=2.5)')",
+    "class_mapping": {
+      "1_illicit": 1,
+      "2_licit": 0,
+      "unknown": -1
+    }
+  },
+  "metrics_5seed_summary": {
+    "val_f1_mean": 0.9806881463265296,
+    "val_f1_std_ddof1": 0.0005739754050210862,
+    "val_pr_auc_mean": 0.9921576920983355,
+    "test_precision_mean": 0.972072144547249,
+    "test_precision_std_ddof1": 0.011044101016936944,
+    "test_recall_mean": 0.7144967682363804,
+    "test_recall_std_ddof1": 0.009802424396742542,
+    "test_f1_mean": 0.8235211901691784,
+    "test_f1_std_ddof1": 0.00375094799468805,
+    "test_f1_std_ddof0": 0.0033549498784756,
+    "test_pr_auc_mean": 0.7919247668485984,
+    "test_pr_auc_std_ddof1": 0.002276565352923835,
+    "pre_drift_35_42_f1_mean": 0.9076680566136552,
+    "pre_drift_35_42_f1_std_ddof1": 0.004658070791133163,
+    "post_drift_43_49_f1_mean": 0.030999246020472264,
+    "post_drift_43_49_f1_std_ddof1": 0.004631099977054958
+  },
+  "methodological_limitations": [
+    "Historical Elliptic Test split (35-49) was evaluated in prior project iterations (Weeks 3-6); Test metrics represent benchmark evaluation rather than a newly collected blind vault.",
+    "In Stage 4-5, 16 variants were evaluated on Test: 12_TriFusion_RF_XGB_SAGE ranked #1/16 on Validation F1 (official Validation-selected model), whereas 08_Fusion_RF_GraphSAGE_Improved ranked #6/16 overall (#5/13 standard-threshold) on Validation F1 and represents the highest observed Test F1.",
+    "Within each discrete time step t, BiDir-GraphSAGE operates under the standard snapshot-transductive assumption (same-step child transactions pass messages via conv_rev)."
+  ]
+}

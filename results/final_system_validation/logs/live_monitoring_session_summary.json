@@ -1,0 +1,84 @@
+{
+  "post_stop_state": "STOPPED",
+  "post_stop_is_alive": false,
+  "pre_snapshot": {
+    "snapshot_utc": "2026-12-08T04:30:55.508374+00:00",
+    "kpis": {
+      "total_graph_nodes": 21862,
+      "observed_txs": 11165,
+      "confirmed_txs": 11008,
+      "unconfirmed_txs": 157,
+      "coinbase_txs": 4,
+      "scored_txs": 505,
+      "high_anomaly_alerts": 21,
+      "total_alerts": 66,
+      "pending_inference": 500,
+      "failed_inference": 0,
+      "api_request_count": 888,
+      "api_error_count": 1,
+      "db_size_bytes": 52707328
+    },
+    "max_block_height": 979078,
+    "blocks_count": 4,
+    "block_heights": [
+      978723,
+      978724,
+      978725,
+      979078
+    ],
+    "explanation_jobs": {
+      "QUEUED": 21
+    },
+    "inference_jobs_total": 1005,
+    "unconfirmed_to_confirmed_transitions": 31
+  },
+  "post_snapshot": {
+    "snapshot_utc": "2026-12-08T04:46:51.811183+00:00",
+    "kpis": {
+      "total_graph_nodes": 25914,
+      "observed_txs": 13310,
+      "confirmed_txs": 12873,
+      "unconfirmed_txs": 437,
+      "coinbase_txs": 4,
+      "scored_txs": 1430,
+      "high_anomaly_alerts": 34,
+      "total_alerts": 96,
+      "pending_inference": 1440,
+      "failed_inference": 0,
+      "api_request_count": 1277,
+      "api_error_count": 2,
+      "db_size_bytes": 63430656
+    },
+    "max_block_height": 979078,
+    "blocks_count": 4,
+    "block_heights": [
+      978723,
+      978724,
+      978725,
+      979078
+    ],
+    "explanation_jobs": {
+      "COMPLETED": 34
+    },
+    "unconfirmed_to_confirmed_transitions": 46
+  },
+  "deltas": {
+    "session_id": "mon-51a2b118e459",
+    "duration_actual_seconds": 900.0,
+    "samples_collected": 43,
+    "new_blocks": [],
+    "new_blocks_count": 0,
+    "new_observed_txs": 2145,
+    "new_confirmed_txs": 1865,
+    "new_unconfirmed_txs": 280,
+    "new_scored_txs": 925,
+    "new_alerts": 30,
+    "unconfirmed_to_confirmed_transitions": 15,
+    "explanation_jobs_completed_delta": 34,
+    "explanation_jobs_remaining_queued": 0,
+    "api_requests_session": 829,
+    "api_errors_session": 0,
+    "db_growth_bytes": 10723328,
+    "traced_scored_txs": 925
+  }
+}

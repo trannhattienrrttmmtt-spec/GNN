@@ -1,0 +1,12 @@
+page_no,group,nav_label,route,status,backend
+1,ELLIPTIC RESEARCH,⌂  Tổng quan,Overview,OPERATIONAL,Elliptic Phase 6 Official Tri-Fusion (81.49%) & RF+BiDir-SAGE (82.35%) + Dataset KPIs
+2,ELLIPTIC RESEARCH,⌕  Phát hiện & Mạng lưới,Transaction Detection,OPERATIONAL,Live 5-model frozen inference (temporal prefix <= t) + Legacy verified lookup
+3,ELLIPTIC RESEARCH,🕸️  Mạng lưới Blockchain Elliptic,Blockchain Network,OPERATIONAL,"Interactive 1-2 hop UTXO subgraph explorer on 203,769 Elliptic nodes"
+4,ELLIPTIC RESEARCH,▥  Phân tích mô hình,Model Analytics,OPERATIONAL,"Real CSV 5-seed Ablation, Error Correction, Steps 43-49 Drift, Weber (2019) reference"
+5,ELLIPTIC RESEARCH,❖  Trí tuệ nhân tạo giải thích được,Explainable AI,OPERATIONAL,Phase 5 Tri-Fusion + RF/XGB TreeSHAP + BiDir-SAGE Feature IG & Official Directional Edge IG + Legacy RF+GAT
+6,REAL BITCOIN INTELLIGENCE,₿  Bitcoin thực tế,Live Bitcoin Explorer,OPERATIONAL,"Live Esplora TXID lookup, 27 observable features, UTXO graph"
+7,REAL BITCOIN INTELLIGENCE,🛡️  Phát hiện bất thường Bitcoin,Bitcoin Anomaly Detection,OPERATIONAL,Frozen Causal GraphSAGE AE + IF + MLP live out-of-cohort TXID scoring + unconfirmed deferral
+8,REAL BITCOIN INTELLIGENCE,📡  Giám sát Bitcoin trực tiếp,Live Monitoring,OPERATIONAL,"Real Start/Pause/Resume/Stop IPC controls, 8 SQLite KPIs, real charts, paginated TX table"
+9,REAL BITCOIN INTELLIGENCE,🚨  Cảnh báo bất thường Bitcoin,Anomaly Alerts,OPERATIONAL,"Frozen Val P95/P99/P99.5 Alert Engine, filter/search, Acknowledge/Dismiss workflow"
+10,REAL BITCOIN INTELLIGENCE,🧠  Giải thích AI Bitcoin (XAI),Bitcoin Explainable AI,OPERATIONAL,"OnlineBitcoinTransactionExplainer: 26-d Reconstruction, IG FixedRef, Causal Edge IG, IF PermutationSHAP"
+11,SYSTEM,⚙️  Cài đặt & Sức khỏe Hệ thống,System Settings & Health,OPERATIONAL,"SHA256 integrity, PID/heartbeat telemetry, RAM/VRAM/Disk/Cache stats, safe limit controls"

@@ -1,0 +1,312 @@
+{
+  "has_nan_or_inf": false,
+  "feature_col_0_is_time_step": true,
+  "cross_timestep_edges_count": 0,
+  "splits": {
+    "train_1_30": {
+      "total_nodes": 123287,
+      "labeled_nodes": 26905,
+      "illicit": 2954,
+      "licit": 23951,
+      "unknown": 96382,
+      "illicit_pct_of_labeled": 10.979
+    },
+    "val_31_34": {
+      "total_nodes": 12978,
+      "labeled_nodes": 2989,
+      "illicit": 508,
+      "licit": 2481,
+      "unknown": 9989,
+      "illicit_pct_of_labeled": 16.996
+    },
+    "test_35_49": {
+      "total_nodes": 67504,
+      "labeled_nodes": 16670,
+      "illicit": 1083,
+      "licit": 15587,
+      "unknown": 50834,
+      "illicit_pct_of_labeled": 6.497
+    },
+    "test_pre_drift_35_42": {
+      "total_nodes": 37820,
+      "labeled_nodes": 9983,
+      "illicit": 914,
+      "licit": 9069,
+      "unknown": 27837,
+      "illicit_pct_of_labeled": 9.156
+    },
+    "test_post_drift_43_49": {
+      "total_nodes": 29684,
+      "labeled_nodes": 6687,
+      "illicit": 169,
+      "licit": 6518,
+      "unknown": 22997,
+      "illicit_pct_of_labeled": 2.527
+    }
+  },
+  "zscore_extremes_under_train_scaler": {
+    "col0_time_step_train_range": [
+      -1.369,
+      1.841
+    ],
+    "col0_time_step_val_range": [
+      1.952,
+      2.284
+    ],
+    "col0_time_step_test_range": [
+      2.395,
+      3.944
+    ],
+    "other_features_max_abs_z_train": 145.8,
+    "other_features_max_abs_z_val": 232.26,
+    "other_features_max_abs_z_test": 694.49,
+    "pct_val_nodes_with_any_z_gt_10": 9.8,
+    "pct_test_nodes_with_any_z_gt_10": 20.27
+  },
+  "graph_diagnostics_train_val_only": {
+    "edge_homophily_both_labeled": 0.9472,
+    "pct_labeled_nodes_zero_in_degree_directed": 31.24,
+    "pct_labeled_nodes_zero_out_degree_directed": 26.58,
+    "pct_labeled_nodes_isolated_undirected": 0.0
+  },
+  "train_val_per_timestep": [
+    {
+      "time_step": 1,
+      "labeled": 2147,
+      "illicit": 17,
+      "licit": 2130,
+      "illicit_rate": 0.0079
+    },
+    {
+      "time_step": 2,
+      "labeled": 1117,
+      "illicit": 18,
+      "licit": 1099,
+      "illicit_rate": 0.0161
+    },
+    {
+      "time_step": 3,
+      "labeled": 1279,
+      "illicit": 11,
+      "licit": 1268,
+      "illicit_rate": 0.0086
+    },
+    {
+      "time_step": 4,
+      "labeled": 1440,
+      "illicit": 30,
+      "licit": 1410,
+      "illicit_rate": 0.0208
+    },
+    {
+      "time_step": 5,
+      "labeled": 1882,
+      "illicit": 8,
+      "licit": 1874,
+      "illicit_rate": 0.0043
+    },
+    {
+      "time_step": 6,
+      "labeled": 485,
+      "illicit": 5,
+      "licit": 480,
+      "illicit_rate": 0.0103
+    },
+    {
+      "time_step": 7,
+      "labeled": 1203,
+      "illicit": 102,
+      "licit": 1101,
+      "illicit_rate": 0.0848
+    },
+    {
+      "time_step": 8,
+      "labeled": 1165,
+      "illicit": 67,
+      "licit": 1098,
+      "illicit_rate": 0.0575
+    },
+    {
+      "time_step": 9,
+      "labeled": 778,
+      "illicit": 248,
+      "licit": 530,
+      "illicit_rate": 0.3188
+    },
+    {
+      "time_step": 10,
+      "labeled": 972,
+      "illicit": 18,
+      "licit": 954,
+      "illicit_rate": 0.0185
+    },
+    {
+      "time_step": 11,
+      "labeled": 696,
+      "illicit": 131,
+      "licit": 565,
+      "illicit_rate": 0.1882
+    },
+    {
+      "time_step": 12,
+      "labeled": 506,
+      "illicit": 16,
+      "licit": 490,
+      "illicit_rate": 0.0316
+    },
+    {
+      "time_step": 13,
+      "labeled": 809,
+      "illicit": 291,
+      "licit": 518,
+      "illicit_rate": 0.3597
+    },
+    {
+      "time_step": 14,
+      "labeled": 417,
+      "illicit": 43,
+      "licit": 374,
+      "illicit_rate": 0.1031
+    },
+    {
+      "time_step": 15,
+      "labeled": 618,
+      "illicit": 147,
+      "licit": 471,
+      "illicit_rate": 0.2379
+    },
+    {
+      "time_step": 16,
+      "labeled": 530,
+      "illicit": 128,
+      "licit": 402,
+      "illicit_rate": 0.2415
+    },
+    {
+      "time_step": 17,
+      "labeled": 811,
+      "illicit": 99,
+      "licit": 712,
+      "illicit_rate": 0.1221
+    },
+    {
+      "time_step": 18,
+      "labeled": 389,
+      "illicit": 52,
+      "licit": 337,
+      "illicit_rate": 0.1337
+    },
+    {
+      "time_step": 19,
+      "labeled": 745,
+      "illicit": 80,
+      "licit": 665,
+      "illicit_rate": 0.1074
+    },
+    {
+      "time_step": 20,
+      "labeled": 900,
+      "illicit": 260,
+      "licit": 640,
+      "illicit_rate": 0.2889
+    },
+    {
+      "time_step": 21,
+      "labeled": 641,
+      "illicit": 100,
+      "licit": 541,
+      "illicit_rate": 0.156
+    },
+    {
+      "time_step": 22,
+      "labeled": 1763,
+      "illicit": 158,
+      "licit": 1605,
+      "illicit_rate": 0.0896
+    },
+    {
+      "time_step": 23,
+      "labeled": 1187,
+      "illicit": 53,
+      "licit": 1134,
+      "illicit_rate": 0.0447
+    },
+    {
+      "time_step": 24,
+      "labeled": 1126,
+      "illicit": 137,
+      "licit": 989,
+      "illicit_rate": 0.1217
+    },
+    {
+      "time_step": 25,
+      "labeled": 594,
+      "illicit": 118,
+      "licit": 476,
+      "illicit_rate": 0.1987
+    },
+    {
+      "time_step": 26,
+      "labeled": 517,
+      "illicit": 96,
+      "licit": 421,
+      "illicit_rate": 0.1857
+    },
+    {
+      "time_step": 27,
+      "labeled": 206,
+      "illicit": 24,
+      "licit": 182,
+      "illicit_rate": 0.1165
+    },
+    {
+      "time_step": 28,
+      "labeled": 284,
+      "illicit": 85,
+      "licit": 199,
+      "illicit_rate": 0.2993
+    },
+    {
+      "time_step": 29,
+      "labeled": 1174,
+      "illicit": 329,
+      "licit": 845,
+      "illicit_rate": 0.2802
+    },
+    {
+      "time_step": 30,
+      "labeled": 524,
+      "illicit": 83,
+      "licit": 441,
+      "illicit_rate": 0.1584
+    },
+    {
+      "time_step": 31,
+      "labeled": 710,
+      "illicit": 106,
+      "licit": 604,
+      "illicit_rate": 0.1493
+    },
+    {
+      "time_step": 32,
+      "labeled": 1323,
+      "illicit": 342,
+      "licit": 981,
+      "illicit_rate": 0.2585
+    },
+    {
+      "time_step": 33,
+      "labeled": 441,
+      "illicit": 23,
+      "licit": 418,
+      "illicit_rate": 0.0522
+    },
+    {
+      "time_step": 34,
+      "labeled": 515,
+      "illicit": 37,
+      "licit": 478,
+      "illicit_rate": 0.0718
+    }
+  ]
+}

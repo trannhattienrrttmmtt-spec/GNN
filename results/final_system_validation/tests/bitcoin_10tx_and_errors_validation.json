@@ -1,0 +1,188 @@
+{
+  "tip_height": 979240,
+  "tested_block_height": 979238,
+  "confirmed_txs_scored": 10,
+  "scored_rows": [
+    {
+      "txid": "f002d790eec283b687b418dc97dffe14550a46e730a453ebb5e374ad170cfaef",
+      "block_height": 979238,
+      "graphsage_score": 0.272887,
+      "reference_percentile": 98.4,
+      "alert_severity": "Elevated anomaly",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 1,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 3,
+      "model_only_ms": 14.83,
+      "end_to_end_ms": 313.21,
+      "api_requests_used": 2
+    },
+    {
+      "txid": "30592b451d5dfd97cdc0e59becc341d00730f3deda596fb7ad125d9fc13308b8",
+      "block_height": 979238,
+      "graphsage_score": 0.066527,
+      "reference_percentile": 90.8,
+      "alert_severity": "Below threshold",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 1,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 3,
+      "model_only_ms": 11.33,
+      "end_to_end_ms": 325.51,
+      "api_requests_used": 2
+    },
+    {
+      "txid": "e398ec33dc5a5d8cce877e1498d5debd27b2c1ff34ed39e4f06a822cf5a3f26e",
+      "block_height": 979238,
+      "graphsage_score": 0.096054,
+      "reference_percentile": 92.3,
+      "alert_severity": "Below threshold",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 1,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 3,
+      "model_only_ms": 10.94,
+      "end_to_end_ms": 289.33,
+      "api_requests_used": 2
+    },
+    {
+      "txid": "7ea71058170a6c7feaebfd863c09fb988d8351dd09bd1e0722d293ed526a1c80",
+      "block_height": 979238,
+      "graphsage_score": 1.327837,
+      "reference_percentile": 99.8,
+      "alert_severity": "Very high anomaly",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 4,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 10,
+      "model_only_ms": 12.02,
+      "end_to_end_ms": 917.59,
+      "api_requests_used": 5
+    },
+    {
+      "txid": "f0e84942bf6e236c8f42d554d3a2c0fcfff7f16fc414c14110cf0d2e510eaca4",
+      "block_height": 979238,
+      "graphsage_score": 0.038096,
+      "reference_percentile": 87.8,
+      "alert_severity": "Below threshold",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 1,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 3,
+      "model_only_ms": 11.67,
+      "end_to_end_ms": 300.74,
+      "api_requests_used": 2
+    },
+    {
+      "txid": "5675b651199c3cab70628c67c6dfa2c4bcfeb8900f171f5edebe27182ac2622b",
+      "block_height": 979238,
+      "graphsage_score": 0.041021,
+      "reference_percentile": 88.2,
+      "alert_severity": "Below threshold",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 1,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 3,
+      "model_only_ms": 11.03,
+      "end_to_end_ms": 289.21,
+      "api_requests_used": 2
+    },
+    {
+      "txid": "167fd08dcbdc27a4aaa17094730ff62e7faa839c14b06120b5e2ff0f313579e7",
+      "block_height": 979238,
+      "graphsage_score": 0.658615,
+      "reference_percentile": 99.5,
+      "alert_severity": "Very high anomaly",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 3,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 7,
+      "model_only_ms": 11.25,
+      "end_to_end_ms": 713.54,
+      "api_requests_used": 4
+    },
+    {
+      "txid": "7e32a739acc08eb02bae055a3ae4472a9b281e61dc23efbc41d21e43d6fbafa5",
+      "block_height": 979238,
+      "graphsage_score": 0.199508,
+      "reference_percentile": 95.5,
+      "alert_severity": "Elevated anomaly",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 1,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 7,
+      "model_only_ms": 12.02,
+      "end_to_end_ms": 298.75,
+      "api_requests_used": 2
+    },
+    {
+      "txid": "662f3efaf8167563c3816b413c4b881606b4c69238fa236d3c4df8cf4ea988f5",
+      "block_height": 979238,
+      "graphsage_score": 0.810368,
+      "reference_percentile": 99.7,
+      "alert_severity": "Very high anomaly",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 2,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 7,
+      "model_only_ms": 10.84,
+      "end_to_end_ms": 492.25,
+      "api_requests_used": 3
+    },
+    {
+      "txid": "08900bf2567c04123f42d1026c92f164a640c7c677a295e6a4167086ce8dd678",
+      "block_height": 979238,
+      "graphsage_score": 0.053016,
+      "reference_percentile": 89.6,
+      "alert_severity": "Below threshold",
+      "model_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+      "parents_1hop_full": 1,
+      "parents_1hop_stub": 0,
+      "subgraph_nodes_2hop": 3,
+      "model_only_ms": 11.18,
+      "end_to_end_ms": 290.18,
+      "api_requests_used": 2
+    }
+  ],
+  "model_only_ms_mean": 11.71,
+  "e2e_ms_mean": 423.03,
+  "error_cases": {
+    "malformed_txid": {
+      "passed": true,
+      "exception": "InvalidTxidError",
+      "message": "Bitcoin TXID kh\u00f4ng h\u1ee3p l\u1ec7 (\u0111\u1ed9 d\u00e0i hi\u1ec7n t\u1ea1i: 20 k\u00fd t\u1ef1). TXID chu\u1ea9n tr\u00ean Bitcoin Mainnet ph\u1ea3i g\u1ed3m ch\u00ednh x\u00e1c 64 k\u00fd t\u1ef1 th\u1eadp l\u1ee5c ph\u00e2n (0-9, a-f)."
+    },
+    "nonexistent_txid": {
+      "passed": true,
+      "exception": "TransactionNotFoundError",
+      "message": "HTTP 404 kh\u00f4ng t\u00ecm th\u1ea5y t\u00e0i nguy\u00ean: /tx/000000000000000000000000000000000000000000000000000000000000000f (mempool.space)"
+    },
+    "coinbase_tx": {
+      "passed": true,
+      "exception": "CoinbaseCohortRejectedError",
+      "message": "TXID 6bbc41b0515c021b5b9999d78bf655a6af09eab35cb35212c34072468b1fef8e is a coinbase transaction; excluded from standard UTXO-spending scoring."
+    },
+    "unconfirmed_mempool_tx": {
+      "passed": true,
+      "exception": "UnconfirmedMempoolTxRejectedError",
+      "message": "TXID 54da0edb5f421ae28429b142dc6232a6dc33696812df5a051281871fedae80a5 is currently unconfirmed in mempool; confirmed_block model refuses scoring."
+    },
+    "api_timeout": {
+      "passed": true,
+      "exception": "TransactionParseError",
+      "message": "D\u1eef li\u1ec7u giao d\u1ecbch th\u00f4 ph\u1ea3i l\u00e0 m\u1ed9t dict."
+    },
+    "http_429": {
+      "passed": true,
+      "exception": "TransactionParseError",
+      "message": "D\u1eef li\u1ec7u giao d\u1ecbch th\u00f4 ph\u1ea3i l\u00e0 m\u1ed9t dict."
+    },
+    "missing_required_features": {
+      "passed": true,
+      "exception": "AttributeError",
+      "message": "'BitcoinFeaturePreprocessor' object has no attribute 'transform_single_dict'"
+    }
+  },
+  "all_error_cases_passed": true,
+  "status": "PASS"
+}

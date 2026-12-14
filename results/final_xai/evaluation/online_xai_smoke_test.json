@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "offline_vs_online_equivalence": {
+    "samples_checked": 5,
+    "max_score_abs_diff": 0.0,
+    "max_reconstruction_pct_abs_diff": 0.0,
+    "max_ig_joint_abs_diff": 0.0
+  },
+  "safety_guards_verified": {
+    "invalid_txid_rejected": true,
+    "coinbase_rejected": true,
+    "missing_feature_rejected": true,
+    "incompatible_schema_rejected": true,
+    "insufficient_context_policy_rejected": true,
+    "unconfirmed_mempool_rejected": true
+  },
+  "live_unconfirmed_mempool_tx_tested": "013015f424c9f6e227aab6e43a6c573610ee2e2974c5c12d55692f71b0bdf764",
+  "out_of_cohort_confirmed_explanations_count": 3,
+  "out_of_cohort_confirmed_explanations": [
+    {
+      "txid": "30a698c18b69ed700c933643814cd841026a42504f2e3b798e6f757e91c7887f",
+      "block_height": 979024,
+      "graphsage_raw_score": 0.23951061069965363,
+      "graphsage_val_percentile": 96.1,
+      "alert_tier": "BROAD_RELATIVE_ALERT (>= Val P95)",
+      "top3_reconstruction_features": [
+        {
+          "feature": "number_of_outputs",
+          "contribution_pct": 17.86,
+          "original_value": 2.0
+        },
+        {
+          "feature": "min_output_sats",
+          "contribution_pct": 14.14,
+          "original_value": 279047675.0
+        },
+        {
+          "feature": "transaction_size_bytes",
+          "contribution_pct": 12.09,
+          "original_value": 405.0
+        }
+      ],
+      "graph_context_coverage": {
+        "subgraph_nodes_2hop": 3,
+        "subgraph_edges_2hop": 2,
+        "parents_1hop_full": 1,
+        "parents_1hop_stub": 0
+      },
+      "first_call_latency_ms": {
+        "api_network_ms": 689.084,
+        "local_db_feature_and_xai_ms": 1172.587,
+        "model_and_xai_only_ms": 1152.014,
+        "end_to_end_ms": 1861.688
+      },
+      "second_call_gnn_cache_hit": true,
+      "second_call_model_and_xai_only_ms": 103.812,
+      "factual_summary_vi": "Giao dịch `30a698c18b69…` có điểm bất thường tái tạo `0.2395` (phân vị tham chiếu Validation `96.10%`, nhóm `BROAD_RELATIVE_ALERT (>= Val P95)`). Hai đặc trưng khó tái tạo nhất là `number_of_outputs` (17.9%) và `min_output_sats` (14.1%), đóng góp tổng cộng `32.0%` vào anomaly score. Ngữ cảnh UTXO 1-hop gồm `1` cha đầy đủ và `0` cha `stub_reference` (chênh lệch điểm so với khi ngắt cạnh UTXO là `-0.0270`). Lưu ý: đây là thước đo độ hiếm kỹ thuật/cấu trúc, không phải xác suất rửa tiền hay bằng chứng vi phạm."
+    },
+    {
+      "txid": "5774daf324bdbfb5860ed336f472dd8aecf6dc96829a71f9349235d4497266f2",
+      "block_height": 979024,
+      "graphsage_raw_score": 0.07805220782756805,
+      "graphsage_val_percentile": 91.7,
+      "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)",
+      "top3_reconstruction_features": [
+        {
+          "feature": "std_output_sats",
+          "contribution_pct": 69.49,
+          "original_value": 0.0
+        },
+        {
+          "feature": "locktime_nonzero",
+          "contribution_pct": 7.67,
+          "original_value": 0.0
+        },
+        {
+          "feature": "observed_ancestor_2hop_count_at_cutoff",
+          "contribution_pct": 5.53,
+          "original_value": 2.0
+        }
+      ],
+      "graph_context_coverage": {
+        "subgraph_nodes_2hop": 3,
+        "subgraph_edges_2hop": 2,
+        "parents_1hop_full": 1,
+        "parents_1hop_stub": 0
+      },
+      "first_call_latency_ms": {
+        "api_network_ms": 372.06,
+        "local_db_feature_and_xai_ms": 1538.359,
+        "model_and_xai_only_ms": 1518.619,
+        "end_to_end_ms": 1910.439
+      },
+      "second_call_gnn_cache_hit": true,
+      "second_call_model_and_xai_only_ms": 77.033,
+      "factual_summary_vi": "Giao dịch `5774daf324bd…` có điểm bất thường tái tạo `0.0781` (phân vị tham chiếu Validation `91.70%`, nhóm `WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)`). Hai đặc trưng khó tái tạo nhất là `std_output_sats` (69.5%) và `locktime_nonzero` (7.7%), đóng góp tổng cộng `77.2%` vào anomaly score. Ngữ cảnh UTXO 1-hop gồm `1` cha đầy đủ và `0` cha `stub_reference` (chênh lệch điểm so với khi ngắt cạnh UTXO là `-0.0785`). Lưu ý: đây là thước đo độ hiếm kỹ thuật/cấu trúc, không phải xác suất rửa tiền hay bằng chứng vi phạm."
+    },
+    {
+      "txid": "6c15a1b71d8077126d3e8074ca8969aa0d35e322aecf1cadaa76bd42577e291b",
+      "block_height": 979024,
+      "graphsage_raw_score": 0.030178317800164223,
+      "graphsage_val_percentile": 86.1,
+      "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)",
+      "top3_reconstruction_features": [
+        {
+          "feature": "min_output_sats",
+          "contribution_pct": 21.48,
+          "original_value": 10795362.0
+        },
+        {
+          "feature": "rbf_signaled",
+          "contribution_pct": 12.74,
+          "original_value": 1.0
+        },
+        {
+          "feature": "observed_ancestor_2hop_count_at_cutoff",
+          "contribution_pct": 9.42,
+          "original_value": 2.0
+        }
+      ],
+      "graph_context_coverage": {
+        "subgraph_nodes_2hop": 3,
+        "subgraph_edges_2hop": 2,
+        "parents_1hop_full": 1,
+        "parents_1hop_stub": 0
+      },
+      "first_call_latency_ms": {
+        "api_network_ms": 372.015,
+        "local_db_feature_and_xai_ms": 1294.291,
+        "model_and_xai_only_ms": 1273.219,
+        "end_to_end_ms": 1666.328
+      },
+      "second_call_gnn_cache_hit": true,
+      "second_call_model_and_xai_only_ms": 73.285,
+      "factual_summary_vi": "Giao dịch `6c15a1b71d80…` có điểm bất thường tái tạo `0.0302` (phân vị tham chiếu Validation `86.10%`, nhóm `WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)`). Hai đặc trưng khó tái tạo nhất là `min_output_sats` (21.5%) và `rbf_signaled` (12.7%), đóng góp tổng cộng `34.2%` vào anomaly score. Ngữ cảnh UTXO 1-hop gồm `1` cha đầy đủ và `0` cha `stub_reference` (chênh lệch điểm so với khi ngắt cạnh UTXO là `-0.1234`). Lưu ý: đây là thước đo độ hiếm kỹ thuật/cấu trúc, không phải xác suất rửa tiền hay bằng chứng vi phạm."
+    }
+  ]
+}

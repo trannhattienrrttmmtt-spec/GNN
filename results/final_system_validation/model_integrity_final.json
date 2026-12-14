@@ -1,0 +1,13 @@
+{
+  "elliptic_manifest_files_checked": 0,
+  "elliptic_manifest_files_passed": 0,
+  "elliptic_seed_artifacts_checked": 35,
+  "elliptic_seed_artifacts_passed": 35,
+  "elliptic_failures": [],
+  "bitcoin_manifest_files_checked": 6,
+  "bitcoin_manifest_files_passed": 6,
+  "bitcoin_scorer_verify_checksums_ok": true,
+  "bitcoin_bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+  "bitcoin_failures": [],
+  "all_verified": true
+}

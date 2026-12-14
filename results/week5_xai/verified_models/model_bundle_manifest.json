@@ -1,0 +1,1021 @@
+{
+  "model_bundle_id": "week5-xai-af-seed42-26c2e41d0968",
+  "bundle_kind": "new verified XAI Validation bundle; not a reproduction of historical 2026-11-06 Late Fusion",
+  "bundle_created_utc": "2026-11-13T18:04:09.047921+00:00",
+  "script_version": "1.0.0",
+  "script_and_pipeline_sha256": {
+    "xai_verified_bundle.py": "d617df49370ea7d3a48e768b2e38ecd3327f2631ac106ad96330095720085bdb",
+    "data_loader.py": "39a92bcd639dbe2449920d05be7b5eb11623697399dc58a590b9714527ff6f0b",
+    "models.py": "3cde82281b74b2ff66c929180dfc12ceda65a883aa027954bb9be705091b488a",
+    "run_gnn.py": "c57da31d5bceb0fdd8dcefffe60d779675a6cbcb35f14bb58c71a1899906f57e",
+    "analyze_late_fusion.py_reference_only": "80851fdecddf699487f63b1ca169a13b263081bc0f177eaa89ed3fbbc0c5f966"
+  },
+  "historical_late_fusion": {
+    "run_date": "2026-11-06",
+    "alpha": 0.3,
+    "threshold": 0.44,
+    "gat_checkpoint_path_recorded": "checkpoints/week4_temporal_v2/AF_gat_seed42.pt",
+    "original_checkpoint_provenance": "UNVERIFIED; original checkpoint not found; no original checkpoint SHA or probability vectors saved"
+  },
+  "artifacts": {
+    "rf": {
+      "copied_path": "rf_af_seed42_reconstructed.joblib",
+      "source_path": "C:\\Users\\Admin\\Elliptic-GNN\\results\\week4_temporal_v2\\late_fusion\\rf_af_seed42_reconstructed.joblib",
+      "bytes": 9819622,
+      "sha256": "246d540ea11c787b98ff4898a80c1d709a484ff629662ecddc543deb30c5c97a",
+      "class": "RandomForestClassifier",
+      "seed": 42,
+      "n_estimators": 200,
+      "max_depth": 16,
+      "class_weight": "balanced_subsample",
+      "classes": [
+        0,
+        1
+      ],
+      "inference_n_jobs": 1,
+      "inference_n_jobs_note": "temporary in-memory execution setting for stable probability summation; artifact bytes/config remain unchanged"
+    },
+    "gat": {
+      "copied_path": "AF_gat_seed42_current.pt",
+      "source_path": "C:\\Users\\Admin\\Elliptic-GNN\\checkpoints\\week4_temporal_v2\\AF_gat_seed42.pt",
+      "bytes": 176402,
+      "sha256": "062c8b6de6000f30c92a6bacf89a132cebbb67e7e2c82a7ecbc95444c46b2975",
+      "seed": 42,
+      "feature_mode": "AF",
+      "architecture": {
+        "model_type": "gat",
+        "layers": 2,
+        "in_channels": 166,
+        "hidden_channels": 96,
+        "out_channels": 2,
+        "attention_heads_first_layer": 4,
+        "second_layer_heads": 1,
+        "dropout": 0.25,
+        "skip_projection": true
+      },
+      "metadata_created_utc": "2026-11-13T17:06:29.950543+00:00",
+      "checkpoint_validation_threshold": 0.5000000000000001,
+      "checkpoint_validation_f1": 0.8055555555555556,
+      "loss_configuration": {
+        "optimizer": "AdamW",
+        "learning_rate": 0.002,
+        "weight_decay": 0.0001,
+        "epochs": 150,
+        "validation_interval": 10,
+        "loss": "class-weighted focal loss",
+        "focal_gamma": 1.5,
+        "threshold_grid": "0.10..0.88 step 0.02; maximize Illicit F1 on Validation",
+        "unknown_nodes": "excluded from loss/metrics; retained as unlabeled message-passing nodes within temporal prefix",
+        "graph_protocol": "compact prefix <=30 for training; <=34 for validation; per-time-step prefix for test",
+        "edge_direction": "Elliptic txId1 -> txId2 retained"
+      },
+      "class_weights": [
+        1.0,
+        8.107989311218262
+      ]
+    }
+  },
+  "data_and_inference": {
+    "feature_mode": "AF",
+    "feature_count": 166,
+    "feature_order": [
+      {
+        "index": 0,
+        "name": "AF_feature_0",
+        "source_column": "time_step"
+      },
+      {
+        "index": 1,
+        "name": "AF_feature_1",
+        "source_column": "f_0"
+      },
+      {
+        "index": 2,
+        "name": "AF_feature_2",
+        "source_column": "f_1"
+      },
+      {
+        "index": 3,
+        "name": "AF_feature_3",
+        "source_column": "f_2"
+      },
+      {
+        "index": 4,
+        "name": "AF_feature_4",
+        "source_column": "f_3"
+      },
+      {
+        "index": 5,
+        "name": "AF_feature_5",
+        "source_column": "f_4"
+      },
+      {
+        "index": 6,
+        "name": "AF_feature_6",
+        "source_column": "f_5"
+      },
+      {
+        "index": 7,
+        "name": "AF_feature_7",
+        "source_column": "f_6"
+      },
+      {
+        "index": 8,
+        "name": "AF_feature_8",
+        "source_column": "f_7"
+      },
+      {
+        "index": 9,
+        "name": "AF_feature_9",
+        "source_column": "f_8"
+      },
+      {
+        "index": 10,
+        "name": "AF_feature_10",
+        "source_column": "f_9"
+      },
+      {
+        "index": 11,
+        "name": "AF_feature_11",
+        "source_column": "f_10"
+      },
+      {
+        "index": 12,
+        "name": "AF_feature_12",
+        "source_column": "f_11"
+      },
+      {
+        "index": 13,
+        "name": "AF_feature_13",
+        "source_column": "f_12"
+      },
+      {
+        "index": 14,
+        "name": "AF_feature_14",
+        "source_column": "f_13"
+      },
+      {
+        "index": 15,
+        "name": "AF_feature_15",
+        "source_column": "f_14"
+      },
+      {
+        "index": 16,
+        "name": "AF_feature_16",
+        "source_column": "f_15"
+      },
+      {
+        "index": 17,
+        "name": "AF_feature_17",
+        "source_column": "f_16"
+      },
+      {
+        "index": 18,
+        "name": "AF_feature_18",
+        "source_column": "f_17"
+      },
+      {
+        "index": 19,
+        "name": "AF_feature_19",
+        "source_column": "f_18"
+      },
+      {
+        "index": 20,
+        "name": "AF_feature_20",
+        "source_column": "f_19"
+      },
+      {
+        "index": 21,
+        "name": "AF_feature_21",
+        "source_column": "f_20"
+      },
+      {
+        "index": 22,
+        "name": "AF_feature_22",
+        "source_column": "f_21"
+      },
+      {
+        "index": 23,
+        "name": "AF_feature_23",
+        "source_column": "f_22"
+      },
+      {
+        "index": 24,
+        "name": "AF_feature_24",
+        "source_column": "f_23"
+      },
+      {
+        "index": 25,
+        "name": "AF_feature_25",
+        "source_column": "f_24"
+      },
+      {
+        "index": 26,
+        "name": "AF_feature_26",
+        "source_column": "f_25"
+      },
+      {
+        "index": 27,
+        "name": "AF_feature_27",
+        "source_column": "f_26"
+      },
+      {
+        "index": 28,
+        "name": "AF_feature_28",
+        "source_column": "f_27"
+      },
+      {
+        "index": 29,
+        "name": "AF_feature_29",
+        "source_column": "f_28"
+      },
+      {
+        "index": 30,
+        "name": "AF_feature_30",
+        "source_column": "f_29"
+      },
+      {
+        "index": 31,
+        "name": "AF_feature_31",
+        "source_column": "f_30"
+      },
+      {
+        "index": 32,
+        "name": "AF_feature_32",
+        "source_column": "f_31"
+      },
+      {
+        "index": 33,
+        "name": "AF_feature_33",
+        "source_column": "f_32"
+      },
+      {
+        "index": 34,
+        "name": "AF_feature_34",
+        "source_column": "f_33"
+      },
+      {
+        "index": 35,
+        "name": "AF_feature_35",
+        "source_column": "f_34"
+      },
+      {
+        "index": 36,
+        "name": "AF_feature_36",
+        "source_column": "f_35"
+      },
+      {
+        "index": 37,
+        "name": "AF_feature_37",
+        "source_column": "f_36"
+      },
+      {
+        "index": 38,
+        "name": "AF_feature_38",
+        "source_column": "f_37"
+      },
+      {
+        "index": 39,
+        "name": "AF_feature_39",
+        "source_column": "f_38"
+      },
+      {
+        "index": 40,
+        "name": "AF_feature_40",
+        "source_column": "f_39"
+      },
+      {
+        "index": 41,
+        "name": "AF_feature_41",
+        "source_column": "f_40"
+      },
+      {
+        "index": 42,
+        "name": "AF_feature_42",
+        "source_column": "f_41"
+      },
+      {
+        "index": 43,
+        "name": "AF_feature_43",
+        "source_column": "f_42"
+      },
+      {
+        "index": 44,
+        "name": "AF_feature_44",
+        "source_column": "f_43"
+      },
+      {
+        "index": 45,
+        "name": "AF_feature_45",
+        "source_column": "f_44"
+      },
+      {
+        "index": 46,
+        "name": "AF_feature_46",
+        "source_column": "f_45"
+      },
+      {
+        "index": 47,
+        "name": "AF_feature_47",
+        "source_column": "f_46"
+      },
+      {
+        "index": 48,
+        "name": "AF_feature_48",
+        "source_column": "f_47"
+      },
+      {
+        "index": 49,
+        "name": "AF_feature_49",
+        "source_column": "f_48"
+      },
+      {
+        "index": 50,
+        "name": "AF_feature_50",
+        "source_column": "f_49"
+      },
+      {
+        "index": 51,
+        "name": "AF_feature_51",
+        "source_column": "f_50"
+      },
+      {
+        "index": 52,
+        "name": "AF_feature_52",
+        "source_column": "f_51"
+      },
+      {
+        "index": 53,
+        "name": "AF_feature_53",
+        "source_column": "f_52"
+      },
+      {
+        "index": 54,
+        "name": "AF_feature_54",
+        "source_column": "f_53"
+      },
+      {
+        "index": 55,
+        "name": "AF_feature_55",
+        "source_column": "f_54"
+      },
+      {
+        "index": 56,
+        "name": "AF_feature_56",
+        "source_column": "f_55"
+      },
+      {
+        "index": 57,
+        "name": "AF_feature_57",
+        "source_column": "f_56"
+      },
+      {
+        "index": 58,
+        "name": "AF_feature_58",
+        "source_column": "f_57"
+      },
+      {
+        "index": 59,
+        "name": "AF_feature_59",
+        "source_column": "f_58"
+      },
+      {
+        "index": 60,
+        "name": "AF_feature_60",
+        "source_column": "f_59"
+      },
+      {
+        "index": 61,
+        "name": "AF_feature_61",
+        "source_column": "f_60"
+      },
+      {
+        "index": 62,
+        "name": "AF_feature_62",
+        "source_column": "f_61"
+      },
+      {
+        "index": 63,
+        "name": "AF_feature_63",
+        "source_column": "f_62"
+      },
+      {
+        "index": 64,
+        "name": "AF_feature_64",
+        "source_column": "f_63"
+      },
+      {
+        "index": 65,
+        "name": "AF_feature_65",
+        "source_column": "f_64"
+      },
+      {
+        "index": 66,
+        "name": "AF_feature_66",
+        "source_column": "f_65"
+      },
+      {
+        "index": 67,
+        "name": "AF_feature_67",
+        "source_column": "f_66"
+      },
+      {
+        "index": 68,
+        "name": "AF_feature_68",
+        "source_column": "f_67"
+      },
+      {
+        "index": 69,
+        "name": "AF_feature_69",
+        "source_column": "f_68"
+      },
+      {
+        "index": 70,
+        "name": "AF_feature_70",
+        "source_column": "f_69"
+      },
+      {
+        "index": 71,
+        "name": "AF_feature_71",
+        "source_column": "f_70"
+      },
+      {
+        "index": 72,
+        "name": "AF_feature_72",
+        "source_column": "f_71"
+      },
+      {
+        "index": 73,
+        "name": "AF_feature_73",
+        "source_column": "f_72"
+      },
+      {
+        "index": 74,
+        "name": "AF_feature_74",
+        "source_column": "f_73"
+      },
+      {
+        "index": 75,
+        "name": "AF_feature_75",
+        "source_column": "f_74"
+      },
+      {
+        "index": 76,
+        "name": "AF_feature_76",
+        "source_column": "f_75"
+      },
+      {
+        "index": 77,
+        "name": "AF_feature_77",
+        "source_column": "f_76"
+      },
+      {
+        "index": 78,
+        "name": "AF_feature_78",
+        "source_column": "f_77"
+      },
+      {
+        "index": 79,
+        "name": "AF_feature_79",
+        "source_column": "f_78"
+      },
+      {
+        "index": 80,
+        "name": "AF_feature_80",
+        "source_column": "f_79"
+      },
+      {
+        "index": 81,
+        "name": "AF_feature_81",
+        "source_column": "f_80"
+      },
+      {
+        "index": 82,
+        "name": "AF_feature_82",
+        "source_column": "f_81"
+      },
+      {
+        "index": 83,
+        "name": "AF_feature_83",
+        "source_column": "f_82"
+      },
+      {
+        "index": 84,
+        "name": "AF_feature_84",
+        "source_column": "f_83"
+      },
+      {
+        "index": 85,
+        "name": "AF_feature_85",
+        "source_column": "f_84"
+      },
+      {
+        "index": 86,
+        "name": "AF_feature_86",
+        "source_column": "f_85"
+      },
+      {
+        "index": 87,
+        "name": "AF_feature_87",
+        "source_column": "f_86"
+      },
+      {
+        "index": 88,
+        "name": "AF_feature_88",
+        "source_column": "f_87"
+      },
+      {
+        "index": 89,
+        "name": "AF_feature_89",
+        "source_column": "f_88"
+      },
+      {
+        "index": 90,
+        "name": "AF_feature_90",
+        "source_column": "f_89"
+      },
+      {
+        "index": 91,
+        "name": "AF_feature_91",
+        "source_column": "f_90"
+      },
+      {
+        "index": 92,
+        "name": "AF_feature_92",
+        "source_column": "f_91"
+      },
+      {
+        "index": 93,
+        "name": "AF_feature_93",
+        "source_column": "f_92"
+      },
+      {
+        "index": 94,
+        "name": "AF_feature_94",
+        "source_column": "f_93"
+      },
+      {
+        "index": 95,
+        "name": "AF_feature_95",
+        "source_column": "f_94"
+      },
+      {
+        "index": 96,
+        "name": "AF_feature_96",
+        "source_column": "f_95"
+      },
+      {
+        "index": 97,
+        "name": "AF_feature_97",
+        "source_column": "f_96"
+      },
+      {
+        "index": 98,
+        "name": "AF_feature_98",
+        "source_column": "f_97"
+      },
+      {
+        "index": 99,
+        "name": "AF_feature_99",
+        "source_column": "f_98"
+      },
+      {
+        "index": 100,
+        "name": "AF_feature_100",
+        "source_column": "f_99"
+      },
+      {
+        "index": 101,
+        "name": "AF_feature_101",
+        "source_column": "f_100"
+      },
+      {
+        "index": 102,
+        "name": "AF_feature_102",
+        "source_column": "f_101"
+      },
+      {
+        "index": 103,
+        "name": "AF_feature_103",
+        "source_column": "f_102"
+      },
+      {
+        "index": 104,
+        "name": "AF_feature_104",
+        "source_column": "f_103"
+      },
+      {
+        "index": 105,
+        "name": "AF_feature_105",
+        "source_column": "f_104"
+      },
+      {
+        "index": 106,
+        "name": "AF_feature_106",
+        "source_column": "f_105"
+      },
+      {
+        "index": 107,
+        "name": "AF_feature_107",
+        "source_column": "f_106"
+      },
+      {
+        "index": 108,
+        "name": "AF_feature_108",
+        "source_column": "f_107"
+      },
+      {
+        "index": 109,
+        "name": "AF_feature_109",
+        "source_column": "f_108"
+      },
+      {
+        "index": 110,
+        "name": "AF_feature_110",
+        "source_column": "f_109"
+      },
+      {
+        "index": 111,
+        "name": "AF_feature_111",
+        "source_column": "f_110"
+      },
+      {
+        "index": 112,
+        "name": "AF_feature_112",
+        "source_column": "f_111"
+      },
+      {
+        "index": 113,
+        "name": "AF_feature_113",
+        "source_column": "f_112"
+      },
+      {
+        "index": 114,
+        "name": "AF_feature_114",
+        "source_column": "f_113"
+      },
+      {
+        "index": 115,
+        "name": "AF_feature_115",
+        "source_column": "f_114"
+      },
+      {
+        "index": 116,
+        "name": "AF_feature_116",
+        "source_column": "f_115"
+      },
+      {
+        "index": 117,
+        "name": "AF_feature_117",
+        "source_column": "f_116"
+      },
+      {
+        "index": 118,
+        "name": "AF_feature_118",
+        "source_column": "f_117"
+      },
+      {
+        "index": 119,
+        "name": "AF_feature_119",
+        "source_column": "f_118"
+      },
+      {
+        "index": 120,
+        "name": "AF_feature_120",
+        "source_column": "f_119"
+      },
+      {
+        "index": 121,
+        "name": "AF_feature_121",
+        "source_column": "f_120"
+      },
+      {
+        "index": 122,
+        "name": "AF_feature_122",
+        "source_column": "f_121"
+      },
+      {
+        "index": 123,
+        "name": "AF_feature_123",
+        "source_column": "f_122"
+      },
+      {
+        "index": 124,
+        "name": "AF_feature_124",
+        "source_column": "f_123"
+      },
+      {
+        "index": 125,
+        "name": "AF_feature_125",
+        "source_column": "f_124"
+      },
+      {
+        "index": 126,
+        "name": "AF_feature_126",
+        "source_column": "f_125"
+      },
+      {
+        "index": 127,
+        "name": "AF_feature_127",
+        "source_column": "f_126"
+      },
+      {
+        "index": 128,
+        "name": "AF_feature_128",
+        "source_column": "f_127"
+      },
+      {
+        "index": 129,
+        "name": "AF_feature_129",
+        "source_column": "f_128"
+      },
+      {
+        "index": 130,
+        "name": "AF_feature_130",
+        "source_column": "f_129"
+      },
+      {
+        "index": 131,
+        "name": "AF_feature_131",
+        "source_column": "f_130"
+      },
+      {
+        "index": 132,
+        "name": "AF_feature_132",
+        "source_column": "f_131"
+      },
+      {
+        "index": 133,
+        "name": "AF_feature_133",
+        "source_column": "f_132"
+      },
+      {
+        "index": 134,
+        "name": "AF_feature_134",
+        "source_column": "f_133"
+      },
+      {
+        "index": 135,
+        "name": "AF_feature_135",
+        "source_column": "f_134"
+      },
+      {
+        "index": 136,
+        "name": "AF_feature_136",
+        "source_column": "f_135"
+      },
+      {
+        "index": 137,
+        "name": "AF_feature_137",
+        "source_column": "f_136"
+      },
+      {
+        "index": 138,
+        "name": "AF_feature_138",
+        "source_column": "f_137"
+      },
+      {
+        "index": 139,
+        "name": "AF_feature_139",
+        "source_column": "f_138"
+      },
+      {
+        "index": 140,
+        "name": "AF_feature_140",
+        "source_column": "f_139"
+      },
+      {
+        "index": 141,
+        "name": "AF_feature_141",
+        "source_column": "f_140"
+      },
+      {
+        "index": 142,
+        "name": "AF_feature_142",
+        "source_column": "f_141"
+      },
+      {
+        "index": 143,
+        "name": "AF_feature_143",
+        "source_column": "f_142"
+      },
+      {
+        "index": 144,
+        "name": "AF_feature_144",
+        "source_column": "f_143"
+      },
+      {
+        "index": 145,
+        "name": "AF_feature_145",
+        "source_column": "f_144"
+      },
+      {
+        "index": 146,
+        "name": "AF_feature_146",
+        "source_column": "f_145"
+      },
+      {
+        "index": 147,
+        "name": "AF_feature_147",
+        "source_column": "f_146"
+      },
+      {
+        "index": 148,
+        "name": "AF_feature_148",
+        "source_column": "f_147"
+      },
+      {
+        "index": 149,
+        "name": "AF_feature_149",
+        "source_column": "f_148"
+      },
+      {
+        "index": 150,
+        "name": "AF_feature_150",
+        "source_column": "f_149"
+      },
+      {
+        "index": 151,
+        "name": "AF_feature_151",
+        "source_column": "f_150"
+      },
+      {
+        "index": 152,
+        "name": "AF_feature_152",
+        "source_column": "f_151"
+      },
+      {
+        "index": 153,
+        "name": "AF_feature_153",
+        "source_column": "f_152"
+      },
+      {
+        "index": 154,
+        "name": "AF_feature_154",
+        "source_column": "f_153"
+      },
+      {
+        "index": 155,
+        "name": "AF_feature_155",
+        "source_column": "f_154"
+      },
+      {
+        "index": 156,
+        "name": "AF_feature_156",
+        "source_column": "f_155"
+      },
+      {
+        "index": 157,
+        "name": "AF_feature_157",
+        "source_column": "f_156"
+      },
+      {
+        "index": 158,
+        "name": "AF_feature_158",
+        "source_column": "f_157"
+      },
+      {
+        "index": 159,
+        "name": "AF_feature_159",
+        "source_column": "f_158"
+      },
+      {
+        "index": 160,
+        "name": "AF_feature_160",
+        "source_column": "f_159"
+      },
+      {
+        "index": 161,
+        "name": "AF_feature_161",
+        "source_column": "f_160"
+      },
+      {
+        "index": 162,
+        "name": "AF_feature_162",
+        "source_column": "f_161"
+      },
+      {
+        "index": 163,
+        "name": "AF_feature_163",
+        "source_column": "f_162"
+      },
+      {
+        "index": 164,
+        "name": "AF_feature_164",
+        "source_column": "f_163"
+      },
+      {
+        "index": 165,
+        "name": "AF_feature_165",
+        "source_column": "f_164"
+      }
+    ],
+    "transaction_id_column": "txId",
+    "node_index_mapping_file": "node_index_mapping.csv",
+    "node_index_mapping_sha256": "f61609b4a35e54d7ed722a658773ceeb3549a07f36f3b32fde27b471222f854c",
+    "node_index_mapping_scope": "all nodes in the temporal prefix through time_step 34; no future nodes",
+    "node_index_mapping_rule": "load_elliptic_data AF DataFrame row index; transaction IDs unique; Validation indices ascending",
+    "class_mapping": {
+      "Licit": 0,
+      "Illicit": 1,
+      "Unknown": -1,
+      "rf_positive_class_index": 1,
+      "gat_positive_output_column": 1
+    },
+    "preprocessing": "apply RF artifact's saved StandardScaler mean/scale to float32 raw AF features; no scaler fit; GAT scaler metadata checked against RF stats",
+    "scaler_fit_split": "Train only (metadata); scaler stats are loaded from artifacts",
+    "scaler_statistics_sha256": "f7989279fee009cc2b35a318adeac07e6ede801afd433d0d0dba11ae5f140509",
+    "edge_direction": "Elliptic txId1 -> txId2 retained by the original data loader",
+    "temporal_protocol": "full directed graph prefix through time_step 34; Validation target nodes are time steps 31-34",
+    "validation_rows": 2989,
+    "validation_labeled_illicit_count": 508,
+    "validation_node_order": "ascending global node_index from AF feature/DataFrame order",
+    "test_inference_or_scoring": false
+  },
+  "fusion": {
+    "formula": "P_fusion=(1-alpha)*P_RF+alpha*P_GAT",
+    "alpha": 0.3,
+    "rf_weight": 0.7,
+    "threshold": 0.44,
+    "rf_individual_threshold": 0.44,
+    "gat_individual_threshold": 0.5000000000000001,
+    "fusion_components_sum_check": "PASS; abs error <= 1e-15 for all Validation rows"
+  },
+  "prediction_vectors": {
+    "p_rf_illicit": "6eb24fc5d8bfdcb95c282a65a6137eb0b210e9280bed6e072f3bb87206e6cbc5",
+    "p_gat_illicit": "4f2bd56973d2362a9e9811ef4682dc54bb5e114af512a0dc4aad4371309ee415",
+    "p_fusion_illicit": "0c93fa90ec224addb47b6f226f4da41b32407c6894ab1d88d174c661139d4051",
+    "canonicalization": "ordered one-dimensional little-endian float64 bytes; node_index ascending"
+  },
+  "validation_prediction_files": {
+    "rf_validation_predictions.csv": {
+      "bytes": 210516,
+      "sha256": "4d9edf0fc9c8bbd12264e057fce200f377fcfa5c9318924ee138276b997b8bb8"
+    },
+    "gat_validation_predictions.csv": {
+      "bytes": 288389,
+      "sha256": "3c93a21ec9c607e470ed851ac6e111c63e4daa49a30fa17499d0e740f21b295b"
+    },
+    "fusion_validation_predictions.csv": {
+      "bytes": 466246,
+      "sha256": "0da705847773b0ad10a9c29a08ee34e7f2755745b3e358aa0dc5affb9b88fd81"
+    }
+  },
+  "validation_metrics": {
+    "rf": {
+      "threshold": 0.44,
+      "pr_auc": 0.9922554556194808,
+      "precision": 0.982,
+      "recall": 0.9665354330708661,
+      "f1": 0.9742063492063492,
+      "tn": 2472,
+      "fp": 9,
+      "fn": 17,
+      "tp": 491,
+      "predicted_illicit_count": 500,
+      "probability_summary": {
+        "min": 0.0,
+        "max": 0.9997785884554591,
+        "mean": 0.20186522638523852,
+        "std": 0.30705885548775147
+      }
+    },
+    "gat": {
+      "threshold": 0.5000000000000001,
+      "pr_auc": 0.8819008717433714,
+      "precision": 0.8808411214953271,
+      "recall": 0.7421259842519685,
+      "f1": 0.8055555555555556,
+      "tn": 2430,
+      "fp": 51,
+      "fn": 131,
+      "tp": 377,
+      "predicted_illicit_count": 428,
+      "probability_summary": {
+        "min": 0.05808023363351822,
+        "max": 0.9138848185539246,
+        "mean": 0.2584683982229783,
+        "std": 0.2393180368839663
+      }
+    },
+    "fusion": {
+      "threshold": 0.44,
+      "pr_auc": 0.9910664596366837,
+      "precision": 0.9782178217821782,
+      "recall": 0.9724409448818898,
+      "f1": 0.9753208292201382,
+      "tn": 2470,
+      "fp": 11,
+      "fn": 14,
+      "tp": 494,
+      "predicted_illicit_count": 505,
+      "probability_summary": {
+        "min": 0.01828976310789585,
+        "max": 0.9731922752575686,
+        "mean": 0.21884617793656044,
+        "std": 0.27640241869797005
+      }
+    }
+  },
+  "historical_comparison_warning": "This bundle uses the current checkpoint at its SHA256; its predictions and metrics are not the 2026-11-06 historical Late Fusion result and must not be described as Test F1=0.8116."
+}

@@ -1,0 +1,4 @@
+benchmark_id,disclaimer,perturbed_nodes,mlp_median_score_ratio,sage_median_score_ratio,mlp_exceed_val_p99_rate,sage_exceed_val_p99_rate,mean_abs_score_delta_mlp,mean_abs_score_delta_sage
+SYNTH_1_Node_Feature_Spike_4SD,SYNTHETIC_STRESS_TEST_NOT_AML_GROUND_TRUTH,200,398.1096,31.9852,1.0,1.0,2.96231,1.832317
+SYNTH_2_Upstream_UTXO_Parent_Shock_5SD,SYNTHETIC_STRESS_TEST_NOT_AML_GROUND_TRUTH,200,1.0,13.3941,0.005,0.99,0.0,0.925011
+SYNTH_3_Inference_UTXO_Context_Removal,SYNTHETIC_STRESS_TEST_NOT_AML_GROUND_TRUTH,200,1.0,1.4165,0.005,0.015,0.0,0.043852

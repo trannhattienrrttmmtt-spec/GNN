@@ -1,0 +1,158 @@
+{
+  "manifest_version": "phase5-final-xai-v1.0",
+  "generated_at_utc": "2026-12-06T21:27:02.260352+00:00",
+  "canonical_seed": 42,
+  "artifact_count": 30,
+  "artifacts": [
+    {
+      "relative_path": "bitcoin_mainnet/bitcoin_graphsage_edge_attributions.parquet",
+      "size_bytes": 165940,
+      "sha256": "2b429cf194e73e280fc29128ede1453a5f8a48acf2d86cc73f3d9d3dd69a4f6e"
+    },
+    {
+      "relative_path": "bitcoin_mainnet/bitcoin_graphsage_feature_attributions.parquet",
+      "size_bytes": 49340,
+      "sha256": "4f7a755274a5baabc2b61ddc06d958a67331abf7b4d20f5fb125e8ee9082f58a"
+    },
+    {
+      "relative_path": "bitcoin_mainnet/bitcoin_isolation_forest_explanations.parquet",
+      "size_bytes": 210790,
+      "sha256": "54b4cfda7b6507f25380747161a32c1c81548f908e7d733e295e5a32308b6eae"
+    },
+    {
+      "relative_path": "bitcoin_mainnet/bitcoin_reconstruction_explanations.parquet",
+      "size_bytes": 764149,
+      "sha256": "5b3ca80cc1d253132337554fd5edeef035b4cd9ddb16eef9bff8ca0a61211f72"
+    },
+    {
+      "relative_path": "elliptic/elliptic_fusion_explanations.parquet",
+      "size_bytes": 338344,
+      "sha256": "63413d192e67b2fd65593b1a36a410e42bcb37f579d56bcecb63fbf9a79c8ddc"
+    },
+    {
+      "relative_path": "elliptic/elliptic_gnn_explanations.parquet",
+      "size_bytes": 428263,
+      "sha256": "660d310332f9b4622b80b35d82db664ab7ead67cbe020a759d5a53341724f812"
+    },
+    {
+      "relative_path": "elliptic/elliptic_rf_shap_global.csv",
+      "size_bytes": 33735,
+      "sha256": "47fa25a66176dbe5405a9b55a1adc63da62100c22bfa7f265fe17ca4b3cb0f39"
+    },
+    {
+      "relative_path": "elliptic/elliptic_rf_shap_local.parquet",
+      "size_bytes": 152088,
+      "sha256": "e03779543b590fc5d04486fa1830933d140d392146581e9cf9676689110e1e33"
+    },
+    {
+      "relative_path": "elliptic/elliptic_xgb_shap_global.csv",
+      "size_bytes": 33654,
+      "sha256": "d0de614f7803a9808c10819e3ea3c67321903906cc7897281ff7f7f97b4e14ef"
+    },
+    {
+      "relative_path": "elliptic/elliptic_xgb_shap_local.parquet",
+      "size_bytes": 154883,
+      "sha256": "8bbd94173072033b28680c36dcf93c7bcfda7a52368a7ab395f70d2f219746e0"
+    },
+    {
+      "relative_path": "evaluation/edge_fidelity_results.csv",
+      "size_bytes": 3581,
+      "sha256": "a09be7ee18f4b7594f9594d2f7d62ac26dbe6e47159bc4deb2cf4f671d35e64e"
+    },
+    {
+      "relative_path": "evaluation/explanation_runtime.csv",
+      "size_bytes": 907,
+      "sha256": "92a518f1747eed800f27e861a7d40849d11ab86f0d828e8ada66d843146bb6b0"
+    },
+    {
+      "relative_path": "evaluation/explanation_stability.csv",
+      "size_bytes": 2155,
+      "sha256": "696b089234499d5c6be79955f8422ddd718a02722a94745b3e01adaa9ad4abad"
+    },
+    {
+      "relative_path": "evaluation/feature_fidelity_results.csv",
+      "size_bytes": 8400,
+      "sha256": "95a65a0bdb59a63c3139a9f36d32c6734abe5ed351edfeef89af4103ccb44998"
+    },
+    {
+      "relative_path": "evaluation/online_xai_smoke_test.json",
+      "size_bytes": 6389,
+      "sha256": "84febc0c6616dc654ff865568285a34f276dcac8071941073d9f19ab38e5b635"
+    },
+    {
+      "relative_path": "evaluation/xai_case_studies.csv",
+      "size_bytes": 54801,
+      "sha256": "cb9e3479508ececea6588be1f96782013b169da8d85563b417df553c50649398"
+    },
+    {
+      "relative_path": "figures/fig01_elliptic_rf_shap_global.png",
+      "size_bytes": 56090,
+      "sha256": "06b86faa22c1c38b83df80bf98f40403ca2d869983b8ad78cde7d014c4f5ffa8"
+    },
+    {
+      "relative_path": "figures/fig02_elliptic_xgb_shap_global.png",
+      "size_bytes": 56241,
+      "sha256": "b871866fe47fb07e2ddd476ea56494c8b7aeaa51c8f9f6d251e9669dac5052f5"
+    },
+    {
+      "relative_path": "figures/fig03_elliptic_local_feature_waterfall.png",
+      "size_bytes": 74190,
+      "sha256": "1e3ec9f4c9e451737e8f4e075a2d64766fa122051f967d11df3971c5dbfb18ae"
+    },
+    {
+      "relative_path": "figures/fig04_elliptic_trifusion_probability_decomposition.png",
+      "size_bytes": 82879,
+      "sha256": "56e13520096c443220762212ab66d5eb0b44f7bb17992b6b87408bf6bf2af0e5"
+    },
+    {
+      "relative_path": "figures/fig05_elliptic_bidir_graphsage_attributed_subgraphs.png",
+      "size_bytes": 88656,
+      "sha256": "4103274bcf9bf8dc154d0fab33668ce1780b63be15d77a278f1299415e501073"
+    },
+    {
+      "relative_path": "figures/fig06_bitcoin_reconstruction_contributions.png",
+      "size_bytes": 151735,
+      "sha256": "8c2e34040f8151146b4fabf6b68caf7e08fbeefa38c19afa896c086be7ab7cb5"
+    },
+    {
+      "relative_path": "figures/fig07_bitcoin_attributed_utxo_subgraphs.png",
+      "size_bytes": 245457,
+      "sha256": "9f965ed33ee198077baf2e87195f92151c37210cccccc3ce48a271575499e70c"
+    },
+    {
+      "relative_path": "figures/fig08_feature_fidelity_vs_random.png",
+      "size_bytes": 95985,
+      "sha256": "0f7e44a01e64cff618914a405f0ed021f563c2a96a8860f64bf3ba0a1d62e986"
+    },
+    {
+      "relative_path": "figures/fig09_edge_fidelity_vs_random.png",
+      "size_bytes": 104875,
+      "sha256": "b7dcf7fe311a42880672283f5594bf118682db147ea73467d632d26750b0fd5b"
+    },
+    {
+      "relative_path": "figures/fig10_explanation_stability.png",
+      "size_bytes": 117400,
+      "sha256": "d2b692503ced0e919a2f44edecfdbf4b7c9f0121a63b72d6256933d91d0e7a66"
+    },
+    {
+      "relative_path": "figures/fig11_explanation_runtime.png",
+      "size_bytes": 79770,
+      "sha256": "cff23ce0cc25bb2a7b50a82d9bbc487f8a02d464d9a3ffba6bdf67fcd0bb4566"
+    },
+    {
+      "relative_path": "reports/phase5_bitcoin_report.md",
+      "size_bytes": 8445,
+      "sha256": "32b2e5c4322ac366e4d8f1b07568686b324e731fd0d3822b8787fea2cfa88d89"
+    },
+    {
+      "relative_path": "reports/phase5_elliptic_report.md",
+      "size_bytes": 6175,
+      "sha256": "8c505a577ba06f7daf5bb21dfae08b3826fcb2a20f5723fe8df493a0bf9f8347"
+    },
+    {
+      "relative_path": "reports/phase5_summary.json",
+      "size_bytes": 32271,
+      "sha256": "2d258f942b957f26e0fbdfe4dd627fbb162ed225944c246e73edb61d1041aa8d"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+category,test_id,description,test_type,status,evidence_file,key_metric
+Model Integrity,P7-01,Verify Elliptic 35 seed artifacts & Bitcoin 6 canonical SHA256 hashes,Unit/Artifact Audit,PASS,model_integrity_final.json,35/35 Elliptic + 6/6 Bitcoin VERIFIED
+Elliptic Research,P7-02,26 Elliptic TXs (TP/TN/FP/FN/Unknown/Disagreement) offline vs web vs saved + Phase 5 XAI,Integration Test,PASS,tests/elliptic_25tx_validation.json,max_diff=6.7e-08 | 0 disagreements
+Bitcoin Inference,P7-03,10 fresh confirmed Mainnet TXIDs (outside v3.0) + 9 error/guard cases,Live Mainnet Test,PASS,tests/bitcoin_10tx_and_errors_validation.json,10/10 scored | 100% error guards PASS
+Live Monitoring,P7-04,15-min bounded live Bitcoin Mainnet session (mon-51a2b118e459),Live Mainnet Test,PASS,live_monitoring_session_metrics.csv,+2145 txs | +925 scored | +30 alerts | 15 unconf->conf | 0 API errs
+New-Block Ingestion,P7-05,Bug F upsert_block fix + multi-page confirmed block pagination & checkpoint resume,Integration + Live Test,PASS,live_transaction_trace.csv,+1865 confirmed block txs paginated | 4 blocks up to #979078
+Service Lifecycle,P7-06,Windows process Start/Duplicate/Pause/Resume/Stop/Restart + crash recovery & backpressure,Integration Test,PASS,service_lifecycle_test.json,12/12 steps PASS | WAL concurrent reads OK
+XAI Consistency,P7-07,12 scored Bitcoin TXIDs stored prediction vs exact DB-context XAI + reconstruction MSE + cache,Integration Test,PASS,prediction_xai_consistency.csv,max_score_diff=4.8e-07 | max_rec_diff=2e-07 | warm=35.22ms
+Alert Engine,P7-08,Exact frozen P95/P99/P99.5 boundaries + dedup + Acknowledge/Dismiss + ExplanationJobWorker,Unit/Integration Test,PASS,tests/alert_engine_validation.json,7/7 boundaries PASS | +34 QUEUED->COMPLETED (0 queued left)
+Alert Distribution,P7-09,Cohort analysis of live alert rate (no recalibration; not FPR),Data Audit,PASS,alert_distribution_report.md,n=1430 | 96 alerts (6.71%) | >=P99 2.38%
+Database Integrity,P7-10,SQLite PRAGMA integrity_check + FK + dedup + orphans + WAL + training separation,Database Audit,PASS,database_integrity_report.json,integrity=ok | 0 FK/dup/orphan | WAL | 60.49 MiB
+Web UI & Browser E2E,P7-11,Real browser audit of all 7 pages at 1920x1080 & 1366x768,Browser End-to-End Test,PASS,screenshots/01_overview_1920x1080.png,12/12 checks PASS | 0 warnings | 0 undefined | title unclipped
+Performance Benchmark,P7-12,Cold/warm nav latency + SQL + inference + XAI + throughput + RAM/VRAM,Benchmark,PASS,final_system_benchmark.csv,warm_nav_mean=54.03ms (P95 154ms) | 67.02 tx/s | 562.5 MiB
+Regression Suite,P7-13,Full repository unittest discover across all 23 test modules,Unit + AppTest + Integration,PASS,regression_test_results.txt,118/118 PASS (0 FAIL, 0 ERROR) in 427.8s

@@ -1,0 +1,10 @@
+# Web demo dependencies (Python 3.9 compatible)
+streamlit==1.50.0
+plotly>=5.18
+pyvis==0.3.2
+pandas>=1.5
+scikit-learn>=1.2
+torch>=2.0
+torch-geometric>=2.4
+requests>=2.31
+networkx>=2.8

@@ -1,0 +1,235 @@
+{
+  "project": "Elliptic-GNN — Final Verification & Real Bitcoin Data Collector (Phase 2)",
+  "generated_at_utc": "2026-12-04T08:23:23.997782+00:00",
+  "phase_a_elliptic_verification": {
+    "final_model_bundles_verified": true,
+    "official_model_bundle": "final-tri_fusion-5seeds-8c6b4a519c6a",
+    "comparison_model_bundle": "final-rf_bidir_sage-5seeds-161bc1e2349f",
+    "preserved_week5_xai_bundle": "week5-xai-af-seed42-26c2e41d0968",
+    "seeds_verified": [
+      42,
+      100,
+      777,
+      999,
+      2024
+    ],
+    "frozen_checksums_verified": "55/55 PASS",
+    "ablation_markdown_discrepancies_fixed": true,
+    "corrected_metrics_ddof1": {
+      "A3_Val_PR_AUC": "0.8857 ± 0.0112",
+      "A4_Val_PR_AUC": "0.9099 ± 0.0177",
+      "A8_Test_Precision": "0.8941 ± 0.0291",
+      "A8_Test_PR_AUC": "0.7941 ± 0.0035"
+    },
+    "verification_report_path": "results/final_model/reports/final_verification_report.md"
+  },
+  "testing_summary": {
+    "total_automated_unit_tests_ran": 97,
+    "test_modules_count": 19,
+    "passed": 97,
+    "failed": 0,
+    "errors": 0,
+    "live_mainnet_smoke_test": "PASS",
+    "live_mainnet_10k_collection_and_verify": "PASS"
+  },
+  "phase_b_bitcoin_collector": {
+    "database_path": "C:\\Users\\Admin\\Elliptic-GNN\\data\\bitcoin_live\\bitcoin_transactions.sqlite3",
+    "database_size_bytes": 44478464,
+    "database_size_mib": 42.42,
+    "processed_dataset_dir": "C:\\Users\\Admin\\Elliptic-GNN\\data\\bitcoin_live\\processed",
+    "real_transactions_collected": {
+      "full_transactions_total": 10027,
+      "confirmed_target_transactions": 10000,
+      "confirmed_context_full_transactions": 2,
+      "live_unconfirmed_mempool_transactions": 25,
+      "context_stub_ancestor_nodes": 8246,
+      "total_unique_tx_nodes_in_sqlite": 18273,
+      "coinbase_transactions": 3
+    },
+    "blocks_collected": [
+      {
+        "block_height": 978723,
+        "block_hash": "000000000000000000004efe2f416dac1d22bc8b534d915d13c153e9d307afea",
+        "prev_block_hash": "000000000000000000002ef0fc46862d09bec3c92e3137e5990504e3b80b13bc",
+        "tx_count": 4779,
+        "timestamp_unix": 1796368000,
+        "size_bytes": 1625789,
+        "weight_wu": 3993053,
+        "in_best_chain": 1,
+        "reorg_detected": 0
+      },
+      {
+        "block_height": 978724,
+        "block_hash": "0000000000000000000092681262a5510304074a5e59164b5006224200d2bc91",
+        "prev_block_hash": "000000000000000000004efe2f416dac1d22bc8b534d915d13c153e9d307afea",
+        "tx_count": 4323,
+        "timestamp_unix": 1796368729,
+        "size_bytes": 1655865,
+        "weight_wu": 3993852,
+        "in_best_chain": 1,
+        "reorg_detected": 0
+      },
+      {
+        "block_height": 978725,
+        "block_hash": "0000000000000000000013130a40a391d3a2a5ee2b4d567fbc4b8b025a6ffd64",
+        "prev_block_hash": "0000000000000000000092681262a5510304074a5e59164b5006224200d2bc91",
+        "tx_count": 5087,
+        "timestamp_unix": 1796368921,
+        "size_bytes": 1761537,
+        "weight_wu": 3997731,
+        "in_best_chain": 1,
+        "reorg_detected": 0
+      }
+    ],
+    "mempool_live_sample": [
+      {
+        "txid": "3ec948b335b178987bcb7a6708ba6162e76618fa226489ef4c75e3ca8b861667",
+        "fee_sats": 1325,
+        "vsize_vb": 326,
+        "input_count": 1,
+        "output_count": 3,
+        "total_output_sats": 7515287,
+        "first_observed_utc": "2026-12-04T08:13:43.034139+00:00"
+      },
+      {
+        "txid": "3a3e217ca4d9d651d795208c1fe6fcd7ecce450936584eb270159e4ba2bcac76",
+        "fee_sats": 169,
+        "vsize_vb": 141,
+        "input_count": 1,
+        "output_count": 2,
+        "total_output_sats": 1125167862,
+        "first_observed_utc": "2026-12-04T08:13:42.765044+00:00"
+      },
+      {
+        "txid": "9ee5d1065c09769e54cf32ba0b33a9020be748cf1ce3d2362038482611938ef7",
+        "fee_sats": 296,
+        "vsize_vb": 161,
+        "input_count": 1,
+        "output_count": 2,
+        "total_output_sats": 22534,
+        "first_observed_utc": "2026-12-04T08:13:42.500888+00:00"
+      },
+      {
+        "txid": "19f0cb26372651d43dfd69fc473dc427a47fb68773ba676f81b37cf00c2f5740",
+        "fee_sats": 252,
+        "vsize_vb": 210,
+        "input_count": 2,
+        "output_count": 2,
+        "total_output_sats": 767168539,
+        "first_observed_utc": "2026-12-04T08:13:42.254251+00:00"
+      },
+      {
+        "txid": "197209b9a10baee65368813e68050b9e926270d5e34a2fcb709be7f46c424195",
+        "fee_sats": 170,
+        "vsize_vb": 142,
+        "input_count": 1,
+        "output_count": 2,
+        "total_output_sats": 2452738,
+        "first_observed_utc": "2026-12-04T08:13:42.003867+00:00"
+      }
+    ],
+    "features": {
+      "feature_count": 27,
+      "schema_version": "bitcoin_mainnet_gad_v2.0",
+      "non_coinbase_completeness_pct_confirmed": 100.0,
+      "non_coinbase_completeness_pct_mempool": 100.0,
+      "full_non_coinbase_tx_with_missing_data": 0,
+      "zero_imputation_applied": false,
+      "supervised_aml_labels_created": false
+    },
+    "graph_statistics_confirmed_export": {
+      "observation_mode": "confirmed_block",
+      "max_block_height": null,
+      "max_cutoff_unix": null,
+      "total_nodes": 18224,
+      "target_nodes": 10000,
+      "context_nodes": 8224,
+      "context_full_nodes": 2,
+      "context_stub_nodes": 8222,
+      "total_edges": 18830,
+      "internal_full_tx_edges": 7254,
+      "internal_edge_ratio": 0.385236,
+      "weakly_connected_components": 2493,
+      "largest_connected_component_nodes": 2853,
+      "isolated_nodes_total": 3,
+      "isolated_target_nodes": 3,
+      "expected_non_coinbase_inputs": 18830,
+      "missing_ancestor_input_links": 0,
+      "unfetched_ancestor_stub_nodes": 8222,
+      "graph_input_edge_coverage_ratio": 1.0
+    },
+    "graph_statistics_full_sqlite": {
+      "total_nodes": 18273,
+      "target_nodes": 10025,
+      "context_nodes": 8248,
+      "total_utxo_edges": 18861,
+      "internal_full_tx_edges": 7259
+    },
+    "temporal_leakage_checks": {
+      "all_temporal_leakage_checks_pass": true,
+      "future_block_utxo_edges": 0,
+      "historical_tx_with_fabricated_mempool_timestamp": 0,
+      "mempool_snapshots_with_block_height_leak": 0,
+      "forbidden_future_or_label_feature_hits": 0
+    },
+    "checkpoint_and_resume_verified": true,
+    "checkpoints": [
+      {
+        "collector_name": "historical_confirmed",
+        "cursor_json": "{\"anchor_low_height\": 978723, \"current_block_hash\": \"0000000000000000000013130a40a391d3a2a5ee2b4d567fbc4b8b025a6ffd64\", \"current_height\": 978725, \"finishing_block\": false, \"next_start_index\": 900}",
+        "target_goal": 10000,
+        "target_collected": 10000,
+        "context_collected": 8224,
+        "requests_made": 405,
+        "errors_count": 0,
+        "status": "COMPLETED",
+        "started_at_utc": "2026-12-04T08:11:16.475266+00:00",
+        "updated_at_utc": "2026-12-04T08:13:28.158611+00:00",
+        "resume_command": "python collect_bitcoin_data.py historical --target 10000 --resume"
+      },
+      {
+        "collector_name": "live_mempool",
+        "cursor_json": "{\"last_poll_unix\": 1796372027.1954525, \"polls_completed\": 3}",
+        "target_goal": 25,
+        "target_collected": 25,
+        "context_collected": 8248,
+        "requests_made": 43,
+        "errors_count": 0,
+        "status": "COMPLETED",
+        "started_at_utc": "2026-12-04T08:13:29.456685+00:00",
+        "updated_at_utc": "2026-12-04T08:13:47.196463+00:00",
+        "resume_command": "python collect_bitcoin_data.py live --max-txs 25 --resume"
+      }
+    ],
+    "ready_for_unsupervised_graph_anomaly_detection": true,
+    "verified_cli_commands_to_continue": {
+      "continue_historical_to_20k": "python collect_bitcoin_data.py historical --target 20000 --resume",
+      "collect_live_mempool": "python collect_bitcoin_data.py live --max-txs 100 --poll-interval 5 --resume",
+      "check_status": "python collect_bitcoin_data.py status",
+      "export_parquet_dataset": "python collect_bitcoin_data.py export --mode confirmed_block",
+      "verify_integrity_and_leakage": "python collect_bitcoin_data.py verify"
+    }
+  },
+  "b17_sixteen_answers": {
+    "1_final_model_bundles_verified": "ĐÃ XÁC MINH 100% (55/55 SHA256 khớp, nạp lại đủ 5 seeds 42/100/777/999/2024 cho cả final-tri_fusion-5seeds-8c6b4a519c6a và final-rf_bidir_sage-5seeds-161bc1e2349f, 0 nhãn dự đoán lệch; bảo toàn nguyên vẹn week5-xai-af-seed42-26c2e41d0968).",
+    "2_ablation_discrepancies_fixed": "ĐÃ SỬA TRIỆT ĐỂ (Tái sinh tự động bảng Mục 2 từ dữ liệu từng seed ddof=1: A3 Val PR-AUC = 0.8857 ± 0.0112, A4 Val PR-AUC = 0.9099 ± 0.0177, A8 Test Prec = 0.8941 ± 0.0291, A8 Test PR-AUC = 0.7941 ± 0.0035, chuẩn hóa FP và diễn đạt phi nhân quả / cảm nạp kiến trúc).",
+    "3_total_tests_pass_fail": "97/97 PASS, 0 FAIL, 0 ERROR trên 19 module kiểm thử tự động + Live Mainnet Smoke Test PASS.",
+    "4_real_bitcoin_txs_collected": "10.027 giao dịch Bitcoin Mainnet đầy đủ (gồm đúng 10.000 target đã xác nhận + 2 context đầy đủ trong khối + 25 giao dịch live mempool chưa xác nhận), kèm 8.246 nút tham chiếu UTXO cha = 18.273 nút giao dịch duy nhất trong SQLite.",
+    "5_blocks_collected": [
+      "Block #978723 (000000000000000000004efe2f416dac1d22bc8b534d915d13c153e9d307afea, 4779 txs)",
+      "Block #978724 (0000000000000000000092681262a5510304074a5e59164b5006224200d2bc91, 4323 txs)",
+      "Block #978725 (0000000000000000000013130a40a391d3a2a5ee2b4d567fbc4b8b025a6ffd64, 5087 txs)"
+    ],
+    "6_live_mempool_collected": "CÓ — Thu thập thành công 25 giao dịch mempool mới từ https://mempool.space/api/mempool/recent + /tx/{txid} với dấu thời gian quan sát thực tế và snapshot mempool_first_seen độc lập.",
+    "7_database_location": "C:\\Users\\Admin\\Elliptic-GNN\\data\\bitcoin_live\\bitcoin_transactions.sqlite3",
+    "8_feature_count": 27,
+    "9_target_and_context_nodes": "Trong bộ xuất confirmed_block: 10.000 target nodes & 8.224 context nodes (tổng 18.224 nút). Trong toàn bộ SQLite (gồm cả live mempool): 10.025 target nodes & 8.248 context nodes (tổng 18.273 nút).",
+    "10_graph_edges_count": "18.830 cạnh UTXO có hướng trong edges.parquet (7.254 cạnh nội bộ Full->Full = 38,52%); 18.861 cạnh trong toàn bộ SQLite.",
+    "11_feature_completeness": "100,00% trên giao dịch thường (9.999/9.999 ở confirmed_block và 25/25 ở mempool_first_seen đạt đủ 27/27 đặc trưng).",
+    "12_missing_data_status": "0 giao dịch thường bị thiếu prevout/size/weight (full_tx_with_missing_data = 0). Chỉ có 3 giao dịch coinbase để trống có chủ đích (NaN) ở 8 trường giá trị đầu vào/phí theo đúng giao thức Bitcoin, và 8.222 tổ tiên ngoài cửa sổ khối lưu ở dạng stub_reference để không mở rộng API vô hạn.",
+    "13_temporal_leakage_checks": "PASS 100% (0 cạnh tương lai vượt chiều cao khối, 0 dấu thời gian mempool giả trên giao dịch lịch sử, 0 rò rỉ block_height vào snapshot mempool_first_seen, 0 đặc trưng tương lai out-degree/spending/confirmation-latency).",
+    "14_checkpoint_resume_working": "HOẠT ĐỘNG CHÍNH XÁC — Đã kiểm chứng cả bằng unit test giả lập ngắt trang & reorg lẫn thực tế trên Bitcoin Mainnet khi resume từ 100 giao dịch thí điểm (next_start_index=100 ở Block #978.723) lên 10.000 giao dịch với 0 bản ghi trùng và 0 trang bị bỏ sót.",
+    "15_ready_for_unsupervised_gad": "ĐÃ SẴN SÀNG 100% — Đã xuất đầy đủ Parquet (transactions, features, edges, node_mapping), feature_schema.json, dataset_manifest.json (kèm SHA256) và data_quality_report.md, không chứa nhãn giả.",
+    "16_commands_to_continue": "python collect_bitcoin_data.py historical --target 20000 --resume  |  python collect_bitcoin_data.py live --max-txs 100 --poll-interval 5 --resume"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "db_path": "C:\\Users\\Admin\\Elliptic-GNN\\data\\bitcoin_live\\bitcoin_transactions.sqlite3",
+  "db_size_bytes": 63430656,
+  "integrity_check": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_key_violations": 0,
+  "journal_mode": "wal",
+  "duplicate_txids": 0,
+  "duplicate_predictions": 0,
+  "duplicate_alerts": 0,
+  "orphan_inference_jobs": 0,
+  "orphan_explanation_jobs": 0,
+  "missing_prediction_references": 0,
+  "checkpoints_count": 3,
+  "kpis_snapshot": {
+    "total_graph_nodes": 25914,
+    "observed_txs": 13310,
+    "confirmed_txs": 12873,
+    "unconfirmed_txs": 437,
+    "coinbase_txs": 4,
+    "scored_txs": 1430,
+    "high_anomaly_alerts": 34,
+    "total_alerts": 96,
+    "pending_inference": 1440,
+    "failed_inference": 0,
+    "api_request_count": 1277,
+    "api_error_count": 2,
+    "db_size_bytes": 63430656
+  },
+  "separate_from_training_63832": true,
+  "status": "PASS"
+}

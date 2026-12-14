@@ -1,0 +1,115 @@
+{
+  "family_bundle_id": "final-tri_fusion-5seeds-8c6b4a519c6a",
+  "variant_code": "12_TriFusion_RF_XGB_SAGE",
+  "selection_role": "OFFICIAL_FINAL_MODEL (Selected strictly by Validation F1 #1/16)",
+  "seeds": [
+    42,
+    100,
+    777,
+    999,
+    2024
+  ],
+  "validation_summary_ddof1": {
+    "f1_mean": 0.9847611714361999,
+    "f1_std": 0.0005523036742591515
+  },
+  "historical_test_summary_ddof1": {
+    "precision_mean": 0.9290045071964101,
+    "precision_std": 0.027823393079382967,
+    "recall_mean": 0.7261311172668513,
+    "recall_std": 0.0041602512746329945,
+    "f1_mean": 0.8149449390105253,
+    "f1_std": 0.009240243753843021,
+    "pr_auc_mean": 0.7937818464062312,
+    "pr_auc_std": 0.002027325217829781
+  },
+  "per_seed_bundles": [
+    {
+      "seed": 42,
+      "bundle_id": "final-tri_fusion-seed42-8611bc1339eb",
+      "path": "bundles/tri_fusion/seed_42/bundle_seed_manifest.json",
+      "fusion_weights": {
+        "w_rf": 0.3,
+        "w_xgb": 0.5,
+        "w_sage": 0.2,
+        "formula": "w_rf*P_RF + w_xgb*P_XGB + w_sage*P_SAGE"
+      },
+      "threshold": 0.42,
+      "val_f1": 0.9852216748768473,
+      "test_f1": 0.8006072874493927
+    },
+    {
+      "seed": 100,
+      "bundle_id": "final-tri_fusion-seed100-58e45b7a6775",
+      "path": "bundles/tri_fusion/seed_100/bundle_seed_manifest.json",
+      "fusion_weights": {
+        "w_rf": 0.3,
+        "w_xgb": 0.4,
+        "w_sage": 0.3,
+        "formula": "w_rf*P_RF + w_xgb*P_XGB + w_sage*P_SAGE"
+      },
+      "threshold": 0.48,
+      "val_f1": 0.9851042701092354,
+      "test_f1": 0.8208640674394099
+    },
+    {
+      "seed": 777,
+      "bundle_id": "final-tri_fusion-seed777-537bd9654e67",
+      "path": "bundles/tri_fusion/seed_777/bundle_seed_manifest.json",
+      "fusion_weights": {
+        "w_rf": 0.45,
+        "w_xgb": 0.3,
+        "w_sage": 0.25,
+        "formula": "w_rf*P_RF + w_xgb*P_XGB + w_sage*P_SAGE"
+      },
+      "threshold": 0.44,
+      "val_f1": 0.9841269841269841,
+      "test_f1": 0.8225469728601252
+    },
+    {
+      "seed": 999,
+      "bundle_id": "final-tri_fusion-seed999-9018edfdf6ec",
+      "path": "bundles/tri_fusion/seed_999/bundle_seed_manifest.json",
+      "fusion_weights": {
+        "w_rf": 0.55,
+        "w_xgb": 0.3,
+        "w_sage": 0.15,
+        "formula": "w_rf*P_RF + w_xgb*P_XGB + w_sage*P_SAGE"
+      },
+      "threshold": 0.44,
+      "val_f1": 0.9841897233201581,
+      "test_f1": 0.8107271789582259
+    },
+    {
+      "seed": 2024,
+      "bundle_id": "final-tri_fusion-seed2024-551150cdd45a",
+      "path": "bundles/tri_fusion/seed_2024/bundle_seed_manifest.json",
+      "fusion_weights": {
+        "w_rf": 0.5,
+        "w_xgb": 0.3,
+        "w_sage": 0.2,
+        "formula": "w_rf*P_RF + w_xgb*P_XGB + w_sage*P_SAGE"
+      },
+      "threshold": 0.44,
+      "val_f1": 0.9851632047477745,
+      "test_f1": 0.8199791883454735
+    }
+  ],
+  "package_versions": {
+    "python": "3.9.13",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.1.0+cu118",
+    "torch_geometric": "2.6.1",
+    "scikit_learn": "1.6.1",
+    "xgboost": "2.1.4",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "joblib": "1.5.3"
+  },
+  "scientific_limitations": [
+    "1. Selection Rule & Post-hoc Multiplicity: 12_TriFusion_RF_XGB_SAGE is the official Validation-selected model (#1/16 on Validation Illicit F1 = 0.9848 ± 0.0006, Test F1 = 0.8149 ± 0.0092). 08_Fusion_RF_GraphSAGE_Improved ranked #6/16 overall (#5/13 standard-threshold) on Validation F1 (0.9807 ± 0.0006) and represents the highest observed Historical Test F1 (0.8235 ± 0.0038).",
+    "2. Historical Test-Set Reuse: Elliptic time steps 35-49 were observed in earlier project phases (Weeks 3-6); Test results serve as historical benchmark comparisons rather than a newly collected blind holdout.",
+    "3. Snapshot-Transductive Graph Assumption: Zero cross-time-step edges exist (0 future > t leakage), while within each discrete 2-week step t, reverse message-passing edges pass features from same-step child transactions via separate conv_rev weights (suitable for batch AML forensics, not pre-spend mempool scoring).",
+    "4. Protocol Difference vs Weber et al. (2019): Supervised training uses steps 1-30 with Validation 31-34 for weight/threshold selection, whereas Weber et al. trained directly on steps 1-34."
+  ]
+}

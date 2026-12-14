@@ -1,0 +1,44 @@
+{
+  "verified_at_utc": "2026-12-06T23:17:29.342904+00:00",
+  "elliptic_55_hashes_verified": true,
+  "elliptic_val_max_diffs": {
+    "rf": 0.0,
+    "xgb": 0.0,
+    "sage": 1.1920928955078125e-07,
+    "tri_fusion": 1.5832483768463135e-08,
+    "rf_bidir_sage": 2.9802322387695312e-08
+  },
+  "bitcoin_bundle_verified": true,
+  "preserved_directory_signatures": {
+    "week5_xai": {
+      "exists": true,
+      "file_count": 48,
+      "total_bytes": 16445548,
+      "manifest_digest_sha256": "ff0be161cca90f71766fe06f853361cfd86669895be878db08d4203c4176a8f0"
+    },
+    "week6_full_dataset_xai": {
+      "exists": true,
+      "file_count": 915,
+      "total_bytes": 4551638619,
+      "manifest_digest_sha256": "9ea2e61e06514742081a7dc81deab22d3da2be9ea5bb424eede7e9026fad4b0c"
+    },
+    "final_xai": {
+      "exists": true,
+      "file_count": 102,
+      "total_bytes": 6517355,
+      "manifest_digest_sha256": "3de3a7f409eb4456c76ed5fa7be9ae33f9915cf7e4b8ce0a818f22f8a05b307a"
+    },
+    "final_model": {
+      "exists": true,
+      "file_count": 64,
+      "total_bytes": 69201944,
+      "manifest_digest_sha256": "69ab12b83273430e658269e4e4fe61d762cab13a55eeb0085221c6d4371ef652"
+    },
+    "real_bitcoin_anomaly_models": {
+      "exists": true,
+      "file_count": 31,
+      "total_bytes": 12677775,
+      "manifest_digest_sha256": "d6098e9efe814452d227ba1410187992eceaf781c380e81c3560e4f14a4c15fa"
+    }
+  }
+}

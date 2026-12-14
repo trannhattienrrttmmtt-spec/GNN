@@ -1,0 +1,109 @@
+{
+  "audit_timestamp_utc": "2026-12-04T10:19:48.769825+00:00",
+  "phase2_dataset_version": "bitcoin-mainnet-utxo-gad-v2.0",
+  "feature_schema_version": "bitcoin_mainnet_gad_v2.0",
+  "audit_verdict": "PASS_TECHNICAL_INTEGRITY_NEEDS_PHASE3B_TEMPORAL_EXPANSION",
+  "file_hashes_verified": {
+    "transactions.parquet": {
+      "expected_sha256": "48b7d953856b59105b4e0d8381ffb05a2fd85fbc05b38bab0af31cbbdb9685af",
+      "actual_sha256": "48b7d953856b59105b4e0d8381ffb05a2fd85fbc05b38bab0af31cbbdb9685af",
+      "size_bytes": 1519060,
+      "match": true
+    },
+    "features.parquet": {
+      "expected_sha256": "2f252a8abb0007862e31a1fed31e3211b3a67988438a2ae2c68dfd0296a4e1a7",
+      "actual_sha256": "2f252a8abb0007862e31a1fed31e3211b3a67988438a2ae2c68dfd0296a4e1a7",
+      "size_bytes": 1378139,
+      "match": true
+    },
+    "edges.parquet": {
+      "expected_sha256": "0f86691ea093780cf6237d4d8c13ba45ee6a9bc2013e1c2c318bd3111d97509f",
+      "actual_sha256": "0f86691ea093780cf6237d4d8c13ba45ee6a9bc2013e1c2c318bd3111d97509f",
+      "size_bytes": 1956325,
+      "match": true
+    },
+    "node_mapping.parquet": {
+      "expected_sha256": "8536a262215628da8a506af079f33efcd8f7b7170f21cbad966693d89240314f",
+      "actual_sha256": "8536a262215628da8a506af079f33efcd8f7b7170f21cbad966693d89240314f",
+      "size_bytes": 1313238,
+      "match": true
+    },
+    "feature_schema.json": {
+      "expected_sha256": "6fe6cf34311706c25123c45c022a7691538103b309097dafc4b1cbcca62f5908",
+      "actual_sha256": "6fe6cf34311706c25123c45c022a7691538103b309097dafc4b1cbcca62f5908",
+      "size_bytes": 11936,
+      "match": true
+    },
+    "data_quality_report.md": {
+      "expected_sha256": "b09837efe93a35e6911fb72baa3b59662ed06bae4b740feceb8d7bb22d1688d1",
+      "actual_sha256": "b09837efe93a35e6911fb72baa3b59662ed06bae4b740feceb8d7bb22d1688d1",
+      "size_bytes": 3368,
+      "match": true
+    }
+  },
+  "sqlite_cross_check": {
+    "duplicate_txids": 0,
+    "foreign_key_violations": 0,
+    "total_sqlite_nodes": 18273,
+    "total_sqlite_edges": 18861,
+    "unconfirmed_mempool_txs_excluded_from_confirmed_export": 25
+  },
+  "denominator_reconciliation": {
+    "total_parquet_graph_nodes": 18224,
+    "target_transactions_total": 10000,
+    "target_non_coinbase_transactions": 9997,
+    "target_coinbase_transactions": 3,
+    "context_full_transactions": 2,
+    "context_full_non_coinbase_transactions": 2,
+    "stub_reference_context_nodes": 8222,
+    "features_parquet_total_rows": 10002,
+    "features_parquet_target_rows": 10000,
+    "features_parquet_context_full_rows": 2,
+    "features_parquet_non_coinbase_9999_explained": "9997 target non-coinbase + 2 context_only full non-coinbase = 9999",
+    "stub_nodes_in_features_parquet": 0
+  },
+  "feature_integrity": {
+    "feature_count": 27,
+    "infinity_values_count": 0,
+    "non_coinbase_missing_values_count": 0,
+    "coinbase_intentional_nan_features": [
+      "fee_sats",
+      "fee_rate_sat_vb",
+      "total_input_sats",
+      "avg_input_sats",
+      "std_input_sats",
+      "max_input_sats",
+      "min_input_sats",
+      "fee_to_input_ratio"
+    ],
+    "coinbase_all_at_tx_index_0": true
+  },
+  "utxo_graph_and_causality": {
+    "directed_utxo_multigraph_edges": 18830,
+    "deduplicated_directed_tx_pairs": 16174,
+    "multi_utxo_parallel_pairs": 784,
+    "max_parallel_utxos_between_same_pair": 49,
+    "stub_to_full_edges": 11576,
+    "inter_block_full_to_full_edges": 1010,
+    "intra_block_full_to_full_edges": 6244,
+    "intra_block_parent_before_child_count": 6244,
+    "intra_block_causal_violations": 0,
+    "future_block_violations": 0,
+    "self_loops": 0,
+    "all_nodes_wcc_count": 2493,
+    "all_nodes_largest_wcc": 2853,
+    "full_nodes_only_edges_dedup": 7085,
+    "full_nodes_only_wcc_count": 2962,
+    "full_nodes_only_largest_wcc": 201,
+    "full_nodes_only_isolated_nodes": 2341
+  },
+  "temporal_coverage_limitation_of_pilot": {
+    "blocks_count": 3,
+    "block_range": [
+      978723,
+      978725
+    ],
+    "time_span_seconds": 921,
+    "conclusion": "Pilot 3-block window (~15.35 minutes) passes 100% technical, cryptographic-hash, and causal checks, but spans only 15 minutes — Phase 3B multi-day expansion across >= 12 days (>= 50,000 target txs) is required for valid temporal generalization evaluation."
+  }
+}

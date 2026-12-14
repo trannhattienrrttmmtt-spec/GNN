@@ -1,0 +1,126 @@
+{
+  "timestamp_utc": "2026-12-06T16:34:07.781198+00:00",
+  "status": "PASS",
+  "current_mainnet_tip": 979030,
+  "new_confirmed_block_height_tested": 979024,
+  "new_confirmed_block_hash": "00000000000000000001906b4f37876fc5af58380fe8112cc35e23dd34df25f9",
+  "strictly_outside_training_val_test_cohort": true,
+  "live_unconfirmed_mempool_tx_tested": "903bd3100895deda34f78b35a6fb4662ce686472bc80066ace782debb55cba68",
+  "live_unconfirmed_mempool_cleanly_rejected": true,
+  "scored_confirmed_transactions": [
+    {
+      "txid": "30a698c18b69ed700c933643814cd841026a42504f2e3b798e6f757e91c7887f",
+      "block_height": 979024,
+      "observation_mode": "confirmed_block",
+      "inference_latency_ms": 169.644,
+      "scores": {
+        "graphsage_autoencoder": {
+          "raw_score": 0.23951061069965363,
+          "reference_percentile": 96.1,
+          "alert_tier": "BROAD_RELATIVE_ALERT (>= Val P95)"
+        },
+        "mlp_autoencoder": {
+          "raw_score": 0.012216174043715,
+          "reference_percentile": 97.6,
+          "alert_tier": "BROAD_RELATIVE_ALERT (>= Val P95)"
+        },
+        "isolation_forest": {
+          "raw_score": 0.6326288006685266,
+          "reference_percentile": 98.4,
+          "alert_tier": "BROAD_RELATIVE_ALERT (>= Val P95)"
+        }
+      },
+      "top_feature_residuals_graphsage": {
+        "number_of_outputs": 1.11243,
+        "min_output_sats": 0.88064,
+        "transaction_size_bytes": 0.75298,
+        "fee_rate_sat_vb": 0.66491,
+        "observed_ancestor_2hop_count_at_cutoff": 0.52631
+      },
+      "graph_context_at_cutoff": {
+        "subgraph_nodes_2hop": 3,
+        "subgraph_edges_2hop": 2,
+        "parents_1hop_full": 1,
+        "parents_1hop_stub": 0
+      },
+      "disclaimer": "Anomaly score and Validation percentile reflect relative technical/structural rarity among confirmed Bitcoin Mainnet transactions — NOT an AML or illicit probability.",
+      "api_requests_used": 5
+    },
+    {
+      "txid": "5774daf324bdbfb5860ed336f472dd8aecf6dc96829a71f9349235d4497266f2",
+      "block_height": 979024,
+      "observation_mode": "confirmed_block",
+      "inference_latency_ms": 12.6106,
+      "scores": {
+        "graphsage_autoencoder": {
+          "raw_score": 0.07805220782756805,
+          "reference_percentile": 91.7,
+          "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)"
+        },
+        "mlp_autoencoder": {
+          "raw_score": 0.007980705238878727,
+          "reference_percentile": 94.1,
+          "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)"
+        },
+        "isolation_forest": {
+          "raw_score": 0.5477150449257625,
+          "reference_percentile": 90.5,
+          "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)"
+        }
+      },
+      "top_feature_residuals_graphsage": {
+        "std_output_sats": 1.41011,
+        "locktime_nonzero": 0.15563,
+        "observed_ancestor_2hop_count_at_cutoff": 0.11221,
+        "vsize_vb": 0.09234,
+        "transaction_weight_wu": 0.05115
+      },
+      "graph_context_at_cutoff": {
+        "subgraph_nodes_2hop": 3,
+        "subgraph_edges_2hop": 2,
+        "parents_1hop_full": 1,
+        "parents_1hop_stub": 0
+      },
+      "disclaimer": "Anomaly score and Validation percentile reflect relative technical/structural rarity among confirmed Bitcoin Mainnet transactions — NOT an AML or illicit probability.",
+      "api_requests_used": 7
+    },
+    {
+      "txid": "6c15a1b71d8077126d3e8074ca8969aa0d35e322aecf1cadaa76bd42577e291b",
+      "block_height": 979024,
+      "observation_mode": "confirmed_block",
+      "inference_latency_ms": 12.9525,
+      "scores": {
+        "graphsage_autoencoder": {
+          "raw_score": 0.030178317800164223,
+          "reference_percentile": 86.1,
+          "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)"
+        },
+        "mlp_autoencoder": {
+          "raw_score": 0.008656147867441177,
+          "reference_percentile": 94.5,
+          "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)"
+        },
+        "isolation_forest": {
+          "raw_score": 0.5406558278482775,
+          "reference_percentile": 90.0,
+          "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)"
+        }
+      },
+      "top_feature_residuals_graphsage": {
+        "min_output_sats": 0.16856,
+        "rbf_signaled": 0.09995,
+        "observed_ancestor_2hop_count_at_cutoff": 0.07392,
+        "std_output_sats": 0.06658,
+        "transaction_weight_wu": 0.0593
+      },
+      "graph_context_at_cutoff": {
+        "subgraph_nodes_2hop": 3,
+        "subgraph_edges_2hop": 2,
+        "parents_1hop_full": 1,
+        "parents_1hop_stub": 0
+      },
+      "disclaimer": "Anomaly score and Validation percentile reflect relative technical/structural rarity among confirmed Bitcoin Mainnet transactions — NOT an AML or illicit probability.",
+      "api_requests_used": 9
+    }
+  ]
+}

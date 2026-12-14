@@ -1,0 +1,24 @@
+metric,unit,samples_n,mean,median,p95,target,status
+app_cold_start_overview,ms,1,1784.0,1784.0,1784.0,<= 5000 ms,PASS
+warm_nav_◫  Tổng quan,ms,5,120.02,92.8,206.86,< 500 ms,PASS
+warm_nav_⌕  Phân tích giao dịch,ms,5,15.76,15.9,15.98,< 500 ms,PASS
+warm_nav_◉  Giám sát trực tiếp,ms,5,145.86,140.2,155.64,< 500 ms,PASS
+warm_nav_△  Cảnh báo,ms,5,20.28,18.1,27.98,< 500 ms,PASS
+warm_nav_☍  Mạng lưới giao dịch,ms,5,13.44,13.3,15.4,< 500 ms,PASS
+warm_nav_▤  Nghiên cứu mô hình,ms,5,15.9,15.9,16.4,< 500 ms,PASS
+warm_nav_⚙  Cài đặt,ms,5,46.98,46.8,47.72,< 500 ms,PASS
+warm_nav_all_7_pages_pooled,ms,35,54.03,18.1,154.24,< 500 ms,PASS
+nav_model_load_count,count,35,0,0,0,0 on nav,PASS
+nav_dataset_load_count,count,35,0,0,0,0 on nav,PASS
+nav_api_request_count,count,35,0,0,0,0 on nav,PASS
+dashboard_sqlite_query_bundle,ms,20,39.59,37.91,46.65,< 500 ms,PASS
+elliptic_trifusion_inference,ms,26,37.05,34.67,48.57,< 500 ms,PASS
+bitcoin_model_only_inference,ms,10,11.71,11.29,13.57,< 200 ms,PASS
+bitcoin_end_to_end_live_api_scoring,ms,10,423.03,306.98,825.77,Network-bound,PASS
+bitcoin_xai_first_call_db_context,ms,12,268.97,243.81,544.57,< 2000 ms,PASS
+bitcoin_xai_warm_cache,ms,12,35.22,35.86,43.97,< 200 ms,PASS
+monitoring_worker_model_scoring,ms,1080,14.92,13.54,19.92,< 100 ms,PASS
+monitoring_worker_throughput,tx/sec,1080,67.02,67.02,67.02,>= 10 tx/sec,PASS
+peak_ram_ui_navigation,MiB,1,562.5,562.5,562.5,<= 2048 MiB,PASS
+peak_vram_rtx3050_4gb,MiB,1,0.0,0.0,0.0,<= 4096 MiB,PASS
+monitoring_sqlite_db_size,MiB,1,56.27,56.27,56.27,Bounded growth,PASS

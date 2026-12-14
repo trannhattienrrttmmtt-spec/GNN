@@ -1,0 +1,87 @@
+{
+  "rss_start_mb": 60.1,
+  "cold_ms": {
+    "◫  Tổng quan": 1784.0,
+    "⌕  Phân tích giao dịch": 5365.5,
+    "◉  Giám sát trực tiếp": 168.5,
+    "△  Cảnh báo": 17.7,
+    "☍  Mạng lưới giao dịch": 14.1,
+    "▤  Nghiên cứu mô hình": 642.6,
+    "⚙  Cài đặt": 54.3
+  },
+  "warm_runs_ms": {
+    "◫  Tổng quan": [
+      86.4,
+      92.8,
+      235.1,
+      93.9,
+      91.9
+    ],
+    "⌕  Phân tích giao dịch": [
+      16.0,
+      15.8,
+      15.9,
+      15.9,
+      15.2
+    ],
+    "◉  Giám sát trực tiếp": [
+      139.5,
+      140.2,
+      140.0,
+      156.2,
+      153.4
+    ],
+    "△  Cảnh báo": [
+      18.3,
+      30.4,
+      17.5,
+      18.1,
+      17.1
+    ],
+    "☍  Mạng lưới giao dịch": [
+      11.8,
+      15.8,
+      13.3,
+      12.5,
+      13.8
+    ],
+    "▤  Nghiên cứu mô hình": [
+      16.0,
+      16.5,
+      15.9,
+      15.3,
+      15.8
+    ],
+    "⚙  Cài đặt": [
+      46.4,
+      46.5,
+      46.8,
+      47.4,
+      47.8
+    ]
+  },
+  "nav_consistency": true,
+  "initial_load_ms": 1784.0,
+  "torch_loaded_after_all_nav": true,
+  "load_counters_nav_only": {
+    "elliptic_dataset": 0,
+    "elliptic_runtime": 0,
+    "elliptic_shap_explainers": 0,
+    "btc_scorer": 0,
+    "btc_online_explainer": 0,
+    "legacy_xai_index": 0
+  },
+  "api_calls_during_nav": 0,
+  "mode_switch_to_elliptic_ms": 15.7,
+  "mode_switch_to_bitcoin_ms": 15.5,
+  "rss_after_nav_mb": 562.5,
+  "warm_avg_ms": {
+    "◫  Tổng quan": 120.0,
+    "⌕  Phân tích giao dịch": 15.8,
+    "◉  Giám sát trực tiếp": 145.9,
+    "△  Cảnh báo": 20.3,
+    "☍  Mạng lưới giao dịch": 13.4,
+    "▤  Nghiên cứu mô hình": 15.9,
+    "⚙  Cài đặt": 47.0
+  }
+}

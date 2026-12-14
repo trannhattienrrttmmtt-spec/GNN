@@ -1,0 +1,44 @@
+{
+  "rss_start_mb": 54.4,
+  "cold_ms": {
+    "◫  Tổng quan": 18649.0,
+    "⌕  Phân tích giao dịch": 7477.9,
+    "◉  Giám sát trực tiếp": 152.5,
+    "△  Cảnh báo": 20.8,
+    "☍  Mạng lưới giao dịch": 9.4,
+    "▤  Nghiên cứu mô hình": 1786.0,
+    "⚙  Cài đặt": 51445.5
+  },
+  "warm_runs_ms": {
+    "◫  Tổng quan": [
+      93.6,
+      93.4
+    ],
+    "⌕  Phân tích giao dịch": [
+      15.1,
+      16.0
+    ],
+    "◉  Giám sát trực tiếp": [
+      156.8,
+      154.5
+    ],
+    "△  Cảnh báo": [
+      16.8,
+      19.8
+    ],
+    "☍  Mạng lưới giao dịch": [
+      14.6,
+      11.2
+    ],
+    "▤  Nghiên cứu mô hình": [
+      645.2,
+      719.5
+    ],
+    "⚙  Cài đặt": [
+      41.0,
+      63.6
+    ]
+  },
+  "initial_load_ms": 18649.0,
+  "rss_end_mb": 1537.2
+}

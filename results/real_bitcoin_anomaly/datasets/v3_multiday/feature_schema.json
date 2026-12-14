@@ -1,0 +1,254 @@
+{
+  "schema_version": "bitcoin_mainnet_gad_v2.0",
+  "dataset_version": "bitcoin-mainnet-utxo-gad-v2.0",
+  "feature_count": 27,
+  "elliptic_compatible": false,
+  "supervised_labels_present": false,
+  "zero_imputation_applied": false,
+  "coinbase_handling_policy": "Coinbase transactions keep is_coinbase=1 and output/size/weight features intact, while spendable input-value and fee features (fee_sats, fee_rate_sat_vb, total_input_sats, avg/std/min/max_input_sats, fee_to_input_ratio) remain explicitly None/NaN rather than zero-imputed.",
+  "features": [
+    {
+      "name": "number_of_inputs",
+      "dtype": "int64",
+      "unit": "count",
+      "formula": "len(vin)",
+      "missing_value_policy": "None/NaN only if vin list unavailable",
+      "coinbase_policy": "1 (single coinbase input)",
+      "prediction_time_availability": "Available immediately in both mempool_first_seen and confirmed_block modes"
+    },
+    {
+      "name": "number_of_outputs",
+      "dtype": "int64",
+      "unit": "count",
+      "formula": "len(vout)",
+      "missing_value_policy": "None/NaN only if vout list unavailable",
+      "coinbase_policy": "Exact count of coinbase outputs",
+      "prediction_time_availability": "Available immediately in both mempool_first_seen and confirmed_block modes"
+    },
+    {
+      "name": "fee_sats",
+      "dtype": "float64_nullable_int",
+      "unit": "satoshis",
+      "formula": "total_input_sats - total_output_sats (or Esplora verified fee)",
+      "missing_value_policy": "Remain None/NaN when prevout values are missing or coinbase has no spendable input",
+      "coinbase_policy": "None/NaN for coinbase (or 0 only if explicitly reported 0; never conflated with missing)",
+      "prediction_time_availability": "Available at cutoff when input prevouts are known"
+    },
+    {
+      "name": "fee_rate_sat_vb",
+      "dtype": "float64",
+      "unit": "sat/vB",
+      "formula": "fee_sats / ceil(weight_wu / 4)",
+      "missing_value_policy": "Remain None/NaN if fee_sats is None or vsize_vb <= 0",
+      "coinbase_policy": "None/NaN for coinbase transactions (coinbase does not pay mempool relay fee)",
+      "prediction_time_availability": "Available at cutoff when fee_sats and weight_wu are known"
+    },
+    {
+      "name": "total_input_sats",
+      "dtype": "float64_nullable_int",
+      "unit": "satoshis",
+      "formula": "sum(vin[i].prevout.value)",
+      "missing_value_policy": "Remain None/NaN if ANY input prevout value is missing (never imputed to 0)",
+      "coinbase_policy": "None/NaN (coinbase mints block subsidy + fees rather than spending UTXO inputs)",
+      "prediction_time_availability": "Available at cutoff when upstream prevout values are resolved"
+    },
+    {
+      "name": "total_output_sats",
+      "dtype": "float64_nullable_int",
+      "unit": "satoshis",
+      "formula": "sum(vout[j].value)",
+      "missing_value_policy": "Remain None/NaN if any vout value is missing",
+      "coinbase_policy": "Total newly minted subsidy + collected block fees in satoshis",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "transaction_size_bytes",
+      "dtype": "float64_nullable_int",
+      "unit": "bytes",
+      "formula": "raw serialized transaction byte length",
+      "missing_value_policy": "Remain None/NaN if size unavailable",
+      "coinbase_policy": "Exact serialized byte size",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "transaction_weight_wu",
+      "dtype": "float64_nullable_int",
+      "unit": "weight_units",
+      "formula": "base_size_bytes * 3 + total_size_bytes (BIP-141)",
+      "missing_value_policy": "Remain None/NaN if weight unavailable",
+      "coinbase_policy": "Exact BIP-141 weight units",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "vsize_vb",
+      "dtype": "float64_nullable_int",
+      "unit": "vbytes",
+      "formula": "ceil(transaction_weight_wu / 4)",
+      "missing_value_policy": "Remain None/NaN if transaction_weight_wu unavailable",
+      "coinbase_policy": "Exact virtual size in vbytes",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "is_coinbase",
+      "dtype": "int64",
+      "unit": "indicator_0_1",
+      "formula": "1 if vin[0].is_coinbase else 0",
+      "missing_value_policy": "Never missing for valid parsed transactions",
+      "coinbase_policy": "1 (explicitly separates coinbase cohort)",
+      "prediction_time_availability": "Available immediately in confirmed_block mode (coinbase never enters mempool)"
+    },
+    {
+      "name": "has_segwit_witness",
+      "dtype": "int64",
+      "unit": "indicator_0_1",
+      "formula": "1 if any input has witness stack or weight < 4 * size else 0",
+      "missing_value_policy": "None/NaN only if inputs and size/weight are missing",
+      "coinbase_policy": "1 if SegWit witness commitment present else 0",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "distinct_prev_tx_count",
+      "dtype": "float64_nullable_int",
+      "unit": "count",
+      "formula": "len(set(vin[i].prev_txid)) for non-coinbase inputs",
+      "missing_value_policy": "None/NaN if any non-coinbase input lacks prev_txid",
+      "coinbase_policy": "0 (coinbase has zero upstream parent transactions)",
+      "prediction_time_availability": "Available immediately from transaction inputs at cutoff"
+    },
+    {
+      "name": "avg_input_sats",
+      "dtype": "float64",
+      "unit": "satoshis",
+      "formula": "total_input_sats / number_of_inputs",
+      "missing_value_policy": "None/NaN if total_input_sats is None or number_of_inputs == 0",
+      "coinbase_policy": "None/NaN",
+      "prediction_time_availability": "Available at cutoff when all input prevouts are known"
+    },
+    {
+      "name": "std_input_sats",
+      "dtype": "float64",
+      "unit": "satoshis",
+      "formula": "sqrt(mean((vin_val - avg_input_sats)^2)) (population std ddof=0; 0.0 when 1 input)",
+      "missing_value_policy": "None/NaN if any input prevout value is missing",
+      "coinbase_policy": "None/NaN",
+      "prediction_time_availability": "Available at cutoff when all input prevouts are known"
+    },
+    {
+      "name": "max_input_sats",
+      "dtype": "float64_nullable_int",
+      "unit": "satoshis",
+      "formula": "max(vin[i].prevout.value)",
+      "missing_value_policy": "None/NaN if any input prevout value is missing",
+      "coinbase_policy": "None/NaN",
+      "prediction_time_availability": "Available at cutoff when all input prevouts are known"
+    },
+    {
+      "name": "min_input_sats",
+      "dtype": "float64_nullable_int",
+      "unit": "satoshis",
+      "formula": "min(vin[i].prevout.value)",
+      "missing_value_policy": "None/NaN if any input prevout value is missing",
+      "coinbase_policy": "None/NaN",
+      "prediction_time_availability": "Available at cutoff when all input prevouts are known"
+    },
+    {
+      "name": "avg_output_sats",
+      "dtype": "float64",
+      "unit": "satoshis",
+      "formula": "total_output_sats / number_of_outputs",
+      "missing_value_policy": "None/NaN if total_output_sats is None or number_of_outputs == 0",
+      "coinbase_policy": "Computed over coinbase outputs",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "std_output_sats",
+      "dtype": "float64",
+      "unit": "satoshis",
+      "formula": "sqrt(mean((vout_val - avg_output_sats)^2)) (population std ddof=0; 0.0 when 1 output)",
+      "missing_value_policy": "None/NaN if any output value is missing or number_of_outputs == 0",
+      "coinbase_policy": "Computed over coinbase outputs",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "max_output_sats",
+      "dtype": "float64_nullable_int",
+      "unit": "satoshis",
+      "formula": "max(vout[j].value)",
+      "missing_value_policy": "None/NaN if any output value is missing or number_of_outputs == 0",
+      "coinbase_policy": "Maximum output value in satoshis",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "min_output_sats",
+      "dtype": "float64_nullable_int",
+      "unit": "satoshis",
+      "formula": "min(vout[j].value)",
+      "missing_value_policy": "None/NaN if any output value is missing or number_of_outputs == 0",
+      "coinbase_policy": "Minimum output value in satoshis (0 if OP_RETURN present)",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "fee_to_input_ratio",
+      "dtype": "float64",
+      "unit": "ratio",
+      "formula": "fee_sats / total_input_sats (when total_input_sats > 0)",
+      "missing_value_policy": "None/NaN if fee_sats is None or total_input_sats is None or total_input_sats == 0",
+      "coinbase_policy": "None/NaN",
+      "prediction_time_availability": "Available at cutoff when input prevouts are known"
+    },
+    {
+      "name": "input_to_output_count_ratio",
+      "dtype": "float64",
+      "unit": "ratio",
+      "formula": "number_of_inputs / number_of_outputs (when number_of_outputs > 0)",
+      "missing_value_policy": "None/NaN if number_of_outputs == 0",
+      "coinbase_policy": "1 / number_of_outputs",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "op_return_output_count",
+      "dtype": "int64",
+      "unit": "count",
+      "formula": "sum(1 for out in vout if out.script_type == 'op_return')",
+      "missing_value_policy": "0 when no OP_RETURN outputs exist",
+      "coinbase_policy": "Count of OP_RETURN commitment outputs (often >= 1 in SegWit blocks)",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "rbf_signaled",
+      "dtype": "int64",
+      "unit": "indicator_0_1",
+      "formula": "1 if any non-coinbase input has sequence < 0xfffffffe (BIP-125) else 0",
+      "missing_value_policy": "None/NaN if non-coinbase input sequences are missing",
+      "coinbase_policy": "0",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "locktime_nonzero",
+      "dtype": "int64",
+      "unit": "indicator_0_1",
+      "formula": "1 if locktime > 0 else 0",
+      "missing_value_policy": "None/NaN if locktime is missing",
+      "coinbase_policy": "1 if locktime > 0 else 0",
+      "prediction_time_availability": "Available immediately in both modes"
+    },
+    {
+      "name": "observed_utxo_in_degree_at_cutoff",
+      "dtype": "int64",
+      "unit": "edges",
+      "formula": "count of directed UTXO edges (u -> txid) stored in graph whose parent u existed <= prediction_cutoff",
+      "missing_value_policy": "0 for coinbase; lower-bounded by context node budget if ancestor stubs were capped",
+      "coinbase_policy": "0",
+      "prediction_time_availability": "Strictly causal (inputs only spend UTXOs created at or before prediction_cutoff; zero future out-degree used)"
+    },
+    {
+      "name": "observed_ancestor_2hop_count_at_cutoff",
+      "dtype": "int64",
+      "unit": "nodes",
+      "formula": "distinct 1-hop and 2-hop upstream UTXO ancestors in local DB with creation <= prediction_cutoff",
+      "missing_value_policy": "0 for coinbase; reflects locally observed ancestor graph up to cutoff (never full-chain degree)",
+      "coinbase_policy": "0",
+      "prediction_time_availability": "Strictly causal upstream-only lookup filtered by <= prediction_cutoff (never touches future child spenders)"
+    }
+  ]
+}

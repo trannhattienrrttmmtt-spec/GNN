@@ -1,0 +1,433 @@
+{
+  "dataset_version": "bitcoin-mainnet-utxo-gad-v3.0-multiday",
+  "feature_schema_version": "bitcoin_mainnet_gad_v2.0",
+  "exported_at_utc": "2026-12-06T16:23:09.837400+00:00",
+  "parquet_engine": "pyarrow",
+  "data_source": {
+    "primary_api": "https://mempool.space/api",
+    "fallback_api": "https://blockstream.info/api",
+    "network": "Bitcoin Mainnet",
+    "uses_elliptic_or_hbtbd_or_prebuilt_aml": false,
+    "contains_supervised_labels": false
+  },
+  "collection_timestamps": {
+    "first_ingested_utc": "2026-12-04T08:11:17.642513+00:00",
+    "last_updated_utc": "2026-12-06T16:22:58.947444+00:00"
+  },
+  "block_ranges": {
+    "min_block_height": 976995,
+    "max_block_height": 978725,
+    "best_chain_blocks_count": 16,
+    "reorg_blocks_detected": 0
+  },
+  "observation_mode": "confirmed_block",
+  "counts": {
+    "target_transactions": 63832,
+    "context_nodes": 53538,
+    "context_full_nodes": 2,
+    "context_stub_nodes": 53536,
+    "total_graph_nodes": 117370,
+    "feature_rows": 63834,
+    "feature_count": 27,
+    "edge_count": 115654,
+    "internal_full_tx_edges": 47409,
+    "coinbase_transactions_in_features": 16
+  },
+  "graph_statistics": {
+    "observation_mode": "confirmed_block",
+    "max_block_height": null,
+    "max_cutoff_unix": null,
+    "total_nodes": 117370,
+    "target_nodes": 63832,
+    "context_nodes": 53538,
+    "context_full_nodes": 2,
+    "context_stub_nodes": 53536,
+    "total_edges": 115654,
+    "internal_full_tx_edges": 47409,
+    "internal_edge_ratio": 0.409921,
+    "weakly_connected_components": 14104,
+    "largest_connected_component_nodes": 19004,
+    "isolated_nodes_total": 16,
+    "isolated_target_nodes": 16,
+    "expected_non_coinbase_inputs": 115654,
+    "missing_ancestor_input_links": 0,
+    "unfetched_ancestor_stub_nodes": 53536,
+    "graph_input_edge_coverage_ratio": 1.0
+  },
+  "missingness_statistics": {
+    "non_coinbase_full_completeness_pct": 100.0,
+    "per_feature": {
+      "number_of_inputs": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "number_of_outputs": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "fee_sats": {
+        "missing_count_all": 16,
+        "missing_rate_all": 0.000251,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "fee_rate_sat_vb": {
+        "missing_count_all": 16,
+        "missing_rate_all": 0.000251,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "total_input_sats": {
+        "missing_count_all": 16,
+        "missing_rate_all": 0.000251,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "total_output_sats": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "transaction_size_bytes": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "transaction_weight_wu": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "vsize_vb": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "is_coinbase": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "has_segwit_witness": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "distinct_prev_tx_count": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "avg_input_sats": {
+        "missing_count_all": 16,
+        "missing_rate_all": 0.000251,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "std_input_sats": {
+        "missing_count_all": 16,
+        "missing_rate_all": 0.000251,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "max_input_sats": {
+        "missing_count_all": 16,
+        "missing_rate_all": 0.000251,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "min_input_sats": {
+        "missing_count_all": 16,
+        "missing_rate_all": 0.000251,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "avg_output_sats": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "std_output_sats": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "max_output_sats": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "min_output_sats": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "fee_to_input_ratio": {
+        "missing_count_all": 16,
+        "missing_rate_all": 0.000251,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "input_to_output_count_ratio": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "op_return_output_count": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "rbf_signaled": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "locktime_nonzero": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "observed_utxo_in_degree_at_cutoff": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      },
+      "observed_ancestor_2hop_count_at_cutoff": {
+        "missing_count_all": 0,
+        "missing_rate_all": 0.0,
+        "missing_count_non_coinbase": 0,
+        "missing_rate_non_coinbase": 0.0
+      }
+    }
+  },
+  "temporal_leakage_audit": {
+    "all_temporal_leakage_checks_pass": true,
+    "future_block_utxo_edges": 0,
+    "historical_tx_with_fabricated_mempool_timestamp": 0,
+    "mempool_snapshots_with_block_height_leak": 0,
+    "forbidden_future_or_label_feature_hits": 0
+  },
+  "file_hashes": {
+    "transactions.parquet": {
+      "sha256": "dd695090ceacc42001b6fa2357e38af25ddc83f8ebf32b193e2a780c4110f78c",
+      "size_bytes": 9222102
+    },
+    "features.parquet": {
+      "sha256": "2d62928dd8c0ce0ac751dee3f569963ce458e82f6a2abcc152a89241d16f5570",
+      "size_bytes": 7909189
+    },
+    "edges.parquet": {
+      "sha256": "bf2540f98db65658be4fef07e8e0e5132c29c749073b65f9b5d031c4760b9bb4",
+      "size_bytes": 13069190
+    },
+    "node_mapping.parquet": {
+      "sha256": "b0e60a3c34e2cd757c959995eb13a414576b4fbc3018c24b1501ce37224c3bf7",
+      "size_bytes": 8287657
+    },
+    "feature_schema.json": {
+      "sha256": "6fe6cf34311706c25123c45c022a7691538103b309097dafc4b1cbcca62f5908",
+      "size_bytes": 11936
+    },
+    "data_quality_report.md": {
+      "sha256": "6ee505eb2b6a80b7a22adfae1d2d28040ab3ffeb24b361e75bb40d9a14e5130a",
+      "size_bytes": 3382
+    }
+  },
+  "graph_rules": [
+    "Nodes represent unique 64-hex Bitcoin Mainnet transactions (TXIDs).",
+    "Directed edges (source_txid -> target_txid) represent proven UTXO consumption (source_vout_index spent by target_vin_index) with integer value_sats.",
+    "Zero heuristic address-clustering or shared-address edges are created.",
+    "All edges and upstream graph features are strictly filtered at <= prediction_cutoff (zero future spending edges or future out-degree)."
+  ],
+  "known_limitations": [
+    "Observed graph degrees reflect the bounded collected window and context-stub parents rather than full Genesis-to-tip blockchain history.",
+    "Mempool observation timestamps in live mode reflect provider mempool arrival rather than true global peer broadcast time.",
+    "No ground-truth Illicit/Licit labels exist on raw Mainnet data; downstream anomaly scores must not be interpreted as legal/AML guilt."
+  ],
+  "parent_pilot_dataset_version": "bitcoin-mainnet-utxo-gad-v2.0",
+  "sampling_plan": [
+    {
+      "window_id": "W1",
+      "day_offset": -12,
+      "intended_split": "train",
+      "blocks": [
+        976995,
+        976996
+      ]
+    },
+    {
+      "window_id": "W2",
+      "day_offset": -10,
+      "intended_split": "train",
+      "blocks": [
+        977283,
+        977284,
+        977285
+      ]
+    },
+    {
+      "window_id": "W3",
+      "day_offset": -8,
+      "intended_split": "train",
+      "blocks": [
+        977571,
+        977572
+      ]
+    },
+    {
+      "window_id": "W4",
+      "day_offset": -6,
+      "intended_split": "train",
+      "blocks": [
+        977859,
+        977860
+      ]
+    },
+    {
+      "window_id": "W5",
+      "day_offset": -4,
+      "intended_split": "train",
+      "blocks": [
+        978147,
+        978148
+      ]
+    },
+    {
+      "window_id": "W6",
+      "day_offset": -2,
+      "intended_split": "val",
+      "blocks": [
+        978435,
+        978436
+      ]
+    },
+    {
+      "window_id": "W7",
+      "day_offset": 0,
+      "intended_split": "test",
+      "blocks": [
+        978723,
+        978724,
+        978725
+      ]
+    }
+  ],
+  "expansion_summary": {
+    "stop_reason": "COMPLETED_ALL_WINDOWS",
+    "elapsed_seconds": 406.66,
+    "blocks_processed": [
+      {
+        "block_height": 976995,
+        "block_hash": "00000000000000000000aa5934e5ac0db1e1cc49cd866da5d854bf17b2ac80c3",
+        "tx_count": 7873,
+        "newly_collected": 0,
+        "status": "ALREADY_COMPLETE"
+      },
+      {
+        "block_height": 976996,
+        "block_hash": "0000000000000000000097756bf9d0b3a055f379c6b9c6f5cfae01e6a89e24e3",
+        "tx_count": 7134,
+        "newly_collected": 0,
+        "status": "ALREADY_COMPLETE"
+      },
+      {
+        "block_height": 977283,
+        "block_hash": "00000000000000000001337fb582550649291a73079f6dcbb075bfef35c029a4",
+        "tx_count": 1403,
+        "newly_collected": 0,
+        "status": "ALREADY_COMPLETE"
+      },
+      {
+        "block_height": 977284,
+        "block_hash": "0000000000000000000172f07833581cc0c527b2903e1860e70f3fcacc6bb105",
+        "tx_count": 1631,
+        "newly_collected": 0,
+        "status": "ALREADY_COMPLETE"
+      },
+      {
+        "block_height": 977285,
+        "block_hash": "00000000000000000000e9b6364ea93cadf9af628dec5dab6591823f2da7bbf5",
+        "tx_count": 3003,
+        "newly_collected": 1728,
+        "status": "COMPLETED"
+      },
+      {
+        "block_height": 977571,
+        "block_hash": "00000000000000000001f941500c1f1993b240d155fa73c10a9e5a49ff8e98e0",
+        "tx_count": 3498,
+        "newly_collected": 3498,
+        "status": "COMPLETED"
+      },
+      {
+        "block_height": 977572,
+        "block_hash": "00000000000000000000cfad8ad34ed48b478989b638ccea25d3a556a718c37e",
+        "tx_count": 7638,
+        "newly_collected": 7638,
+        "status": "COMPLETED"
+      },
+      {
+        "block_height": 977859,
+        "block_hash": "000000000000000000019abb8c99d118ab1a6b3cbe6dbd52340346960144c527",
+        "tx_count": 5473,
+        "newly_collected": 5473,
+        "status": "COMPLETED"
+      },
+      {
+        "block_height": 977860,
+        "block_hash": "00000000000000000000b6b5be85643ce786acc5328e65b847f40d2274bc3f01",
+        "tx_count": 3542,
+        "newly_collected": 3542,
+        "status": "COMPLETED"
+      },
+      {
+        "block_height": 978147,
+        "block_hash": "00000000000000000001857d10b0680a42e842bbcdda51c6dedf362ab43b2668",
+        "tx_count": 1094,
+        "newly_collected": 1094,
+        "status": "COMPLETED"
+      },
+      {
+        "block_height": 978148,
+        "block_hash": "000000000000000000003a9402b879c2dea0a42db6ce5ef36655a0ef6811a2f7",
+        "tx_count": 1813,
+        "newly_collected": 1813,
+        "status": "COMPLETED"
+      },
+      {
+        "block_height": 978435,
+        "block_hash": "000000000000000000003fffc01b009d84b123215d5b3dde0678ad398316e556",
+        "tx_count": 5046,
+        "newly_collected": 5046,
+        "status": "COMPLETED"
+      },
+      {
+        "block_height": 978436,
+        "block_hash": "000000000000000000016a3ac36f08bebae6b8c9eb26eda3c6591c9456098abd",
+        "tx_count": 4684,
+        "newly_collected": 4684,
+        "status": "COMPLETED"
+      }
+    ]
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "dataset_version": "bitcoin-mainnet-utxo-gad-v3.0-multiday",
+  "created_at_utc": "2026-12-06T16:24:52.892535+00:00",
+  "observation_mode": "confirmed_block",
+  "mempool_unconfirmed_mixed_in": false,
+  "split_method": "Chronological whole-block split across multi-day windows (zero intra-block splitting, zero random shuffling)",
+  "time_span_days": 12.111,
+  "splits": {
+    "train": {
+      "blocks": [
+        976995,
+        976996,
+        977283,
+        977284,
+        977285,
+        977571,
+        977572,
+        977859,
+        977860,
+        978147,
+        978148
+      ],
+      "block_count": 11,
+      "target_tx_count": 44102,
+      "target_non_coinbase_count": 44091,
+      "target_coinbase_count": 11,
+      "proportion_of_target": 0.690907,
+      "min_block_time_unix": 1795322516,
+      "max_block_time_unix": 1796009875,
+      "min_block_time_utc": "2026-11-22T04:41:56+00:00",
+      "max_block_time_utc": "2026-11-30T03:37:55+00:00"
+    },
+    "val": {
+      "blocks": [
+        978435,
+        978436
+      ],
+      "block_count": 2,
+      "target_tx_count": 9730,
+      "target_non_coinbase_count": 9728,
+      "target_coinbase_count": 2,
+      "proportion_of_target": 0.152431,
+      "min_block_time_unix": 1796188599,
+      "max_block_time_unix": 1796189136,
+      "min_block_time_utc": "2026-12-02T05:16:39+00:00",
+      "max_block_time_utc": "2026-12-02T05:25:36+00:00"
+    },
+    "test": {
+      "blocks": [
+        978723,
+        978724,
+        978725
+      ],
+      "block_count": 3,
+      "target_tx_count": 10000,
+      "target_non_coinbase_count": 9997,
+      "target_coinbase_count": 3,
+      "proportion_of_target": 0.156661,
+      "min_block_time_unix": 1796368000,
+      "max_block_time_unix": 1796368921,
+      "min_block_time_utc": "2026-12-04T07:06:40+00:00",
+      "max_block_time_utc": "2026-12-04T07:22:01+00:00"
+    }
+  },
+  "block_assignments": [
+    {
+      "block_height": 976995.0,
+      "target_tx_count": 7873,
+      "non_coinbase_count": 7872,
+      "coinbase_count": 1,
+      "block_time_unix": 1795322516.0,
+      "block_hash": "00000000000000000000aa5934e5ac0db1e1cc49cd866da5d854bf17b2ac80c3",
+      "split": "train"
+    },
+    {
+      "block_height": 976996.0,
+      "target_tx_count": 7134,
+      "non_coinbase_count": 7133,
+      "coinbase_count": 1,
+      "block_time_unix": 1795322736.0,
+      "block_hash": "0000000000000000000097756bf9d0b3a055f379c6b9c6f5cfae01e6a89e24e3",
+      "split": "train"
+    },
+    {
+      "block_height": 977283.0,
+      "target_tx_count": 1403,
+      "non_coinbase_count": 1402,
+      "coinbase_count": 1,
+      "block_time_unix": 1795472782.0,
+      "block_hash": "00000000000000000001337fb582550649291a73079f6dcbb075bfef35c029a4",
+      "split": "train"
+    },
+    {
+      "block_height": 977284.0,
+      "target_tx_count": 1631,
+      "non_coinbase_count": 1630,
+      "coinbase_count": 1,
+      "block_time_unix": 1795472988.0,
+      "block_hash": "0000000000000000000172f07833581cc0c527b2903e1860e70f3fcacc6bb105",
+      "split": "train"
+    },
+    {
+      "block_height": 977285.0,
+      "target_tx_count": 3003,
+      "non_coinbase_count": 3002,
+      "coinbase_count": 1,
+      "block_time_unix": 1795473973.0,
+      "block_hash": "00000000000000000000e9b6364ea93cadf9af628dec5dab6591823f2da7bbf5",
+      "split": "train"
+    },
+    {
+      "block_height": 977571.0,
+      "target_tx_count": 3498,
+      "non_coinbase_count": 3497,
+      "coinbase_count": 1,
+      "block_time_unix": 1795641366.0,
+      "block_hash": "00000000000000000001f941500c1f1993b240d155fa73c10a9e5a49ff8e98e0",
+      "split": "train"
+    },
+    {
+      "block_height": 977572.0,
+      "target_tx_count": 7638,
+      "non_coinbase_count": 7637,
+      "coinbase_count": 1,
+      "block_time_unix": 1795641357.0,
+      "block_hash": "00000000000000000000cfad8ad34ed48b478989b638ccea25d3a556a718c37e",
+      "split": "train"
+    },
+    {
+      "block_height": 977859.0,
+      "target_tx_count": 5473,
+      "non_coinbase_count": 5472,
+      "coinbase_count": 1,
+      "block_time_unix": 1795816930.0,
+      "block_hash": "000000000000000000019abb8c99d118ab1a6b3cbe6dbd52340346960144c527",
+      "split": "train"
+    },
+    {
+      "block_height": 977860.0,
+      "target_tx_count": 3542,
+      "non_coinbase_count": 3541,
+      "coinbase_count": 1,
+      "block_time_unix": 1795818916.0,
+      "block_hash": "00000000000000000000b6b5be85643ce786acc5328e65b847f40d2274bc3f01",
+      "split": "train"
+    },
+    {
+      "block_height": 978147.0,
+      "target_tx_count": 1094,
+      "non_coinbase_count": 1093,
+      "coinbase_count": 1,
+      "block_time_unix": 1796009507.0,
+      "block_hash": "00000000000000000001857d10b0680a42e842bbcdda51c6dedf362ab43b2668",
+      "split": "train"
+    },
+    {
+      "block_height": 978148.0,
+      "target_tx_count": 1813,
+      "non_coinbase_count": 1812,
+      "coinbase_count": 1,
+      "block_time_unix": 1796009875.0,
+      "block_hash": "000000000000000000003a9402b879c2dea0a42db6ce5ef36655a0ef6811a2f7",
+      "split": "train"
+    },
+    {
+      "block_height": 978435.0,
+      "target_tx_count": 5046,
+      "non_coinbase_count": 5045,
+      "coinbase_count": 1,
+      "block_time_unix": 1796188599.0,
+      "block_hash": "000000000000000000003fffc01b009d84b123215d5b3dde0678ad398316e556",
+      "split": "val"
+    },
+    {
+      "block_height": 978436.0,
+      "target_tx_count": 4684,
+      "non_coinbase_count": 4683,
+      "coinbase_count": 1,
+      "block_time_unix": 1796189136.0,
+      "block_hash": "000000000000000000016a3ac36f08bebae6b8c9eb26eda3c6591c9456098abd",
+      "split": "val"
+    },
+    {
+      "block_height": 978723.0,
+      "target_tx_count": 4779,
+      "non_coinbase_count": 4778,
+      "coinbase_count": 1,
+      "block_time_unix": 1796368000.0,
+      "block_hash": "000000000000000000004efe2f416dac1d22bc8b534d915d13c153e9d307afea",
+      "split": "test"
+    },
+    {
+      "block_height": 978724.0,
+      "target_tx_count": 4323,
+      "non_coinbase_count": 4322,
+      "coinbase_count": 1,
+      "block_time_unix": 1796368729.0,
+      "block_hash": "0000000000000000000092681262a5510304074a5e59164b5006224200d2bc91",
+      "split": "test"
+    },
+    {
+      "block_height": 978725.0,
+      "target_tx_count": 898,
+      "non_coinbase_count": 897,
+      "coinbase_count": 1,
+      "block_time_unix": 1796368921.0,
+      "block_hash": "0000000000000000000013130a40a391d3a2a5ee2b4d567fbc4b8b025a6ffd64",
+      "split": "test"
+    }
+  ],
+  "masks_npz_path": "results\\real_bitcoin_anomaly\\splits\\temporal_split_masks.npz",
+  "masks_npz_sha256": "b0fdbd654d586559d2646932359df009eeba74f8ab37ce8f15ffc0bec24937fc",
+  "txid_sha256_by_split": {
+    "train": "5dc0168e504a2bc00d29102fc81e437134dba0ca48a5e78a1fb7cff2edd50375",
+    "val": "d01e05a60e81a575b06fb274ae6c539bd3d47e3ccae3114d787c1d870a15dd3b",
+    "test": "fbd91c26442cbb7ec48199cbd65b13e4053be8a9c4020c79d7e5c0611d4fa247"
+  },
+  "graph_summary": {
+    "max_cutoff_block": null,
+    "total_nodes": 117370,
+    "full_nodes": 63834,
+    "stub_reference_nodes": 53536,
+    "target_non_coinbase_nodes": 63816,
+    "coinbase_nodes_excluded": 16,
+    "train_target_nodes": 44091,
+    "val_target_nodes": 9728,
+    "test_target_nodes": 9997,
+    "multigraph_utxo_edges": 115654,
+    "pyg_deduplicated_causal_edges_with_stubs": 105913,
+    "pyg_deduplicated_causal_edges_full_only": 46715,
+    "causal_violations": 0,
+    "reverse_edges_added": 0,
+    "target_nodes_with_full_parent_edge": 45712,
+    "target_nodes_with_any_utxo_edge": 63816
+  },
+  "dataset_file_hashes": {
+    "transactions.parquet": "dd695090ceacc42001b6fa2357e38af25ddc83f8ebf32b193e2a780c4110f78c",
+    "features.parquet": "2d62928dd8c0ce0ac751dee3f569963ce458e82f6a2abcc152a89241d16f5570",
+    "edges.parquet": "bf2540f98db65658be4fef07e8e0e5132c29c749073b65f9b5d031c4760b9bb4",
+    "node_mapping.parquet": "b0e60a3c34e2cd757c959995eb13a414576b4fbc3018c24b1501ce37224c3bf7"
+  }
+}

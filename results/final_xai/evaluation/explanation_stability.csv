@@ -1,0 +1,11 @@
+stability_type,branch,method,samples_evaluated,seed_runs,topk_k,feature_topk_jaccard_mean,feature_topk_jaccard_std,edge_topk_jaccard_mean,spearman_rank_corr_mean,spearman_rank_corr_std,gini_sparsity_mean
+"explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",Elliptic_Supervised,Elliptic_RF_TreeSHAP,12,3,10,1.0,0.0,,1.0,0.0,0.734699195249967
+"explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",Elliptic_Supervised,Elliptic_XGB_TreeSHAP_Prob,12,3,10,1.0,0.0,,1.0,0.0,0.7410399958505692
+"explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",Elliptic_Supervised,Elliptic_BiDirSAGE_IG_Feature,12,3,10,1.0,0.0,1.0,1.0,0.0,0.6799828681201431
+"explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",Bitcoin_Mainnet_Unsupervised,Bitcoin_GraphSAGE_Reconstruction,12,3,5,1.0,0.0,,1.0,0.0,0.7674291067640131
+"explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",Bitcoin_Mainnet_Unsupervised,Bitcoin_GraphSAGE_Joint_IG,12,3,5,1.0,0.0,1.0,1.0,0.0,0.6029469153522845
+"explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",Elliptic_Supervised,Elliptic_BiDirSAGE_GNNExplainer,12,3,10,1.0,0.0,1.0,1.0,0.0,0.30989977731259705
+"explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",Bitcoin_Mainnet_Unsupervised,Bitcoin_ScalarScore_GNNExplainer,12,3,5,1.0,0.0,1.0,1.0,5.629858277757082e-17,0.5146184377455304
+"explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",Bitcoin_Mainnet_Unsupervised,Bitcoin_IsolationForest_PermutationSHAP,12,3,5,0.783068783068783,0.18370426101743803,,0.9526685660018993,0.02026722236198818,0.48976572766196275
+cross_training_seed_model_stability (Seed 42 vs Seed 100 frozen checkpoints),Elliptic_Supervised,Elliptic_RF_TreeSHAP_Seed42_vs_Seed100,32,2,10,0.7791375291375292,0.10749385455340789,,0.8885502097080118,0.03727348118547931,0.7234174360337524
+cross_training_seed_model_stability (Seed 42 vs Seed 100 frozen checkpoints),Bitcoin_Mainnet_Unsupervised,Bitcoin_GraphSAGE_Reconstruction_Seed42_vs_Seed100,32,2,5,0.5868055555555555,0.305343104469017,,0.5427136752136752,0.2765089291503401,0.7455271616245582

@@ -1,0 +1,105 @@
+{
+  "phase": "PHASE 7 — FINAL SYSTEM TESTING, LIVE VALIDATION & ACCEPTANCE",
+  "application": "BlockGuard AI — Blockchain Intelligence Platform",
+  "project_root": "C:\\Users\\Admin\\Elliptic-GNN",
+  "completed_at_utc": "2026-12-08T04:48:00+00:00",
+  "overall_acceptance_status": "VERIFIED_DEMO_AND_THESIS_READY",
+  "monitoring_service_final_state": {
+    "state": "STOPPED",
+    "is_alive": false,
+    "last_session_id": "mon-51a2b118e459"
+  },
+  "regression_tests": {
+    "total": 118,
+    "passed": 118,
+    "failed": 0,
+    "errors": 0,
+    "runtime_seconds": 427.817
+  },
+  "model_integrity": {
+    "elliptic_seed_artifacts_verified": "35/35",
+    "bitcoin_canonical_artifacts_verified": "6/6",
+    "all_verified": true
+  },
+  "elliptic_validation": {
+    "transactions_tested": 26,
+    "max_live_vs_saved_abs_diff": 6.705522537231445e-08,
+    "disagreements": 0,
+    "status": "PASS"
+  },
+  "bitcoin_live_inference_validation": {
+    "fresh_confirmed_txs_scored": 10,
+    "all_error_cases_passed": true,
+    "model_only_mean_ms": 11.71,
+    "end_to_end_live_api_mean_ms": 423.03,
+    "status": "PASS"
+  },
+  "live_monitoring_15min_session": {
+    "session_id": "mon-51a2b118e459",
+    "duration_seconds": 900.0,
+    "samples_collected": 43,
+    "new_observed_txs": 2145,
+    "new_confirmed_txs": 1865,
+    "new_unconfirmed_txs": 280,
+    "new_blocks_heights_beyond_979078": 0,
+    "total_confirmed_blocks_in_db": 4,
+    "new_scored_txs": 925,
+    "new_alerts": 30,
+    "unconfirmed_to_confirmed_transitions": 15,
+    "explanation_jobs_completed_delta": 34,
+    "explanation_jobs_remaining_queued": 0,
+    "api_requests_session": 829,
+    "api_errors_session": 0,
+    "db_growth_bytes": 10723328,
+    "status": "PASS"
+  },
+  "xai_consistency": {
+    "bitcoin_txs_tested": 12,
+    "max_score_abs_diff": 4.8e-07,
+    "max_recon_mse_abs_diff": 2e-07,
+    "warm_cache_mean_ms": 35.22,
+    "status": "PASS"
+  },
+  "alert_distribution_final": {
+    "total_scored": 1430,
+    "total_alerts_ge_p95": 96,
+    "alert_rate_pct": 6.71,
+    "high_or_very_high_ge_p99": 34,
+    "high_rate_pct": 2.38,
+    "median_score": 0.0061,
+    "mean_score": 0.0497
+  },
+  "service_lifecycle": {
+    "status": "PASS",
+    "steps_verified": 12,
+    "reliability_checks_passed": true
+  },
+  "database_integrity": {
+    "status": "PASS",
+    "journal_mode": "wal",
+    "foreign_key_violations": 0,
+    "duplicates": 0,
+    "orphans": 0,
+    "db_size_mib": 60.49
+  },
+  "browser_e2e_audit": {
+    "status": "PASS",
+    "viewports_tested": ["1920x1080", "1366x768"],
+    "checks_passed": "12/12",
+    "screenshots_saved": 9,
+    "host_verified_origin": "http://localhost:8511"
+  },
+  "performance_benchmarks": {
+    "app_cold_start_ms": 1784.0,
+    "warm_nav_all_7_pages_mean_ms": 54.03,
+    "warm_nav_all_7_pages_p95_ms": 154.24,
+    "dashboard_sqlite_query_mean_ms": 39.59,
+    "monitoring_worker_throughput_tx_per_sec": 67.02,
+    "peak_ram_ui_mib": 562.5,
+    "peak_vram_ui_mib": 0.0
+  },
+  "bugs_discovered_and_fixed_in_phase7": [
+    "Added ExplanationJobWorker (bitcoin_monitor/explanation_worker.py) wired into bitcoin_monitor/service.py to automatically drain QUEUED high-anomaly explanation jobs -> COMPLETED using exact local SQLite context (0 external API calls); cleared all 21 pre-existing QUEUED jobs plus 13 new jobs (34 total, 0 remaining).",
+    "Fixed get_btc_frozen_integrity_summary() in web/bitcoin_phase6_pages.py to verify all 6 canonical SHA256 hashes from results/real_bitcoin_anomaly/models/model_bundle_manifest.json instead of non-existent manifests/bundle_manifest.json (Settings page now accurately shows 'Toàn vẹn mô hình: Đã xác minh')."
+  ]
+}

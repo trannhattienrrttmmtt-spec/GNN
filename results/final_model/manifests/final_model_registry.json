@@ -1,0 +1,24 @@
+{
+  "project": "Elliptic-GNN",
+  "freeze_timestamp_utc": "2026-12-03T20:35:03.260115+00:00",
+  "official_final_model": {
+    "variant_code": "12_TriFusion_RF_XGB_SAGE",
+    "family_bundle_id": "final-tri_fusion-5seeds-8c6b4a519c6a",
+    "manifest_path": "results/final_model/manifests/tri_fusion_bundle_manifest.json",
+    "selection_basis": "Highest Validation Illicit F1 (0.9848 ± 0.0006) on time_step 31-34",
+    "historical_test_f1": "0.8149 ± 0.0092"
+  },
+  "comparison_model": {
+    "variant_code": "08_Fusion_RF_GraphSAGE_Improved",
+    "family_bundle_id": "final-rf_bidir_sage-5seeds-161bc1e2349f",
+    "manifest_path": "results/final_model/manifests/rf_bidir_sage_bundle_manifest.json",
+    "selection_basis": "Highest Observed Historical Test Illicit F1 (0.8235 ± 0.0038); Validation F1 = 0.9807 ± 0.0006 (#6/16)"
+  },
+  "preserved_legacy_xai_bundle": {
+    "model_bundle_id": "week5-xai-af-seed42-26c2e41d0968",
+    "manifest_path": "results/week5_xai/verified_models/model_bundle_manifest.json",
+    "manifest_sha256": "0e029caff7478171b11c63977661750bedc6bd2b906b5e2f157c540e46eaf7b7",
+    "untouched": true
+  },
+  "ready_for_next_phase_xai_and_web": true
+}

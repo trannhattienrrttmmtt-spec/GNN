@@ -1,0 +1,363 @@
+{
+  "phase": "Phase A — Final Verification of Elliptic Study",
+  "timestamp_utc": "2026-12-04T07:56:15.437090+00:00",
+  "elapsed_seconds": 284.78,
+  "overall_status": "VERIFIED_NO_BLOCKERS_READY_FOR_PHASE_B",
+  "model_integrity_blocker": false,
+  "official_final_model": {
+    "family_bundle_id": "final-tri_fusion-5seeds-8c6b4a519c6a",
+    "variant_code": "12_TriFusion_RF_XGB_SAGE",
+    "seeds_verified": [
+      42,
+      100,
+      777,
+      999,
+      2024
+    ],
+    "val_f1_mean": 0.9847611714362,
+    "val_f1_std_ddof1": 0.0005523036742591,
+    "val_pr_auc_mean": 0.9935009058649416,
+    "val_pr_auc_std_ddof1": 0.0005783601367717,
+    "test_f1_mean": 0.8149449390105253,
+    "test_f1_std_ddof1": 0.009240243753843,
+    "test_precision_mean": 0.92900450719641,
+    "test_precision_std_ddof1": 0.0278233930793829,
+    "test_recall_mean": 0.7261311172668513,
+    "test_recall_std_ddof1": 0.0041602512746329,
+    "test_pr_auc_mean": 0.7937818464062312,
+    "test_pr_auc_std_ddof1": 0.0020273252178297
+  },
+  "comparison_model": {
+    "family_bundle_id": "final-rf_bidir_sage-5seeds-161bc1e2349f",
+    "variant_code": "08_Fusion_RF_GraphSAGE_Improved",
+    "seeds_verified": [
+      42,
+      100,
+      777,
+      999,
+      2024
+    ],
+    "val_f1_mean": 0.9806881463265296,
+    "val_f1_std_ddof1": 0.0005739754050211,
+    "test_f1_mean": 0.8235211901691784,
+    "test_f1_std_ddof1": 0.003750947994688,
+    "test_precision_mean": 0.972072144547249,
+    "test_precision_std_ddof1": 0.0110441010169369,
+    "test_recall_mean": 0.7144967682363804,
+    "test_recall_std_ddof1": 0.0098024243967425,
+    "test_pr_auc_mean": 0.7919247668485984,
+    "test_pr_auc_std_ddof1": 0.0022765653529237
+  },
+  "audited_highlight_metrics_ddof1": {
+    "A3_Val_PR_AUC": "0.8857 ± 0.0112",
+    "A4_Val_PR_AUC": "0.9099 ± 0.0177",
+    "A8_Test_Precision": "0.8941 ± 0.0291",
+    "A8_Test_PR_AUC": "0.7941 ± 0.0035"
+  },
+  "split_node_counts": {
+    "total_graph_nodes": 203769,
+    "total_graph_edges": 234355,
+    "train_labeled_1_30": 26905,
+    "train_illicit": 2954,
+    "train_licit": 23951,
+    "val_labeled_31_34": 2989,
+    "val_illicit": 508,
+    "val_licit": 2481,
+    "test_labeled_35_49": 16670,
+    "test_illicit": 1083,
+    "test_licit": 15587
+  },
+  "paired_improved_seed_counts": {
+    "A1_to_A7_Add_SAGE_to_RF_ValSelected": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 5
+    },
+    "A2_to_A8_Add_SAGE_to_XGB_ValSelected": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 5
+    },
+    "A3PM_to_A4PM_MessagePassing_ParamMatched": {
+      "val_f1_improved_seeds": 3,
+      "test_f1_improved_seeds": 1
+    },
+    "A3_to_A4_MessagePassing_h128": {
+      "val_f1_improved_seeds": 2,
+      "test_f1_improved_seeds": 3
+    },
+    "A4PM_to_A5_Bidirectional_ParamMatched": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 0
+    },
+    "A4_to_A5_Bidirectional_h128": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 1
+    },
+    "A5_to_A5NoEdge_InferencePerturbation": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 5
+    },
+    "A6_to_A9_Add_SAGE_to_RF_XGB_ValSelected": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 4
+    },
+    "A9DropRF_to_A9_Add_RF_Renormalized": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 4
+    },
+    "A9DropSAGE_to_A9_Add_SAGE_Renormalized": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 4
+    },
+    "A9DropXGB_to_A9_Add_XGB_Renormalized": {
+      "val_f1_improved_seeds": 5,
+      "test_f1_improved_seeds": 4
+    }
+  },
+  "case_studies_fusion_arithmetic": [
+    {
+      "case_id": "Case_1A_Val",
+      "tx_id": 355213280,
+      "comparison": "A1_vs_A7",
+      "p_fusion_csv": 0.450433,
+      "p_fusion_recomputed": 0.450433,
+      "abs_diff": 2.500000000349445e-07
+    },
+    {
+      "case_id": "Case_1B_Val_Official",
+      "tx_id": 355163044,
+      "comparison": "A6_vs_A9",
+      "p_fusion_csv": 0.462508,
+      "p_fusion_recomputed": 0.462508,
+      "abs_diff": 4.000000000670134e-07
+    },
+    {
+      "case_id": "Case_2A_Val",
+      "tx_id": 355124096,
+      "comparison": "A1_vs_A7",
+      "p_fusion_csv": 0.449927,
+      "p_fusion_recomputed": 0.449927,
+      "abs_diff": 5.000000000143778e-07
+    },
+    {
+      "case_id": "Case_2B_Val_Official",
+      "tx_id": 91835792,
+      "comparison": "A6_vs_A9",
+      "p_fusion_csv": 0.456535,
+      "p_fusion_recomputed": 0.456535,
+      "abs_diff": 1.0000000000287557e-07
+    },
+    {
+      "case_id": "Case_3_Val",
+      "tx_id": 355124094,
+      "comparison": "A1_vs_A9",
+      "p_fusion_csv": 0.999652,
+      "p_fusion_recomputed": 0.999652,
+      "abs_diff": 4.0000000001150227e-07
+    },
+    {
+      "case_id": "Case_4_Val",
+      "tx_id": 274527125,
+      "comparison": "A1_vs_A7",
+      "p_fusion_csv": 0.7484,
+      "p_fusion_recomputed": 0.748399,
+      "abs_diff": 4.999999999588667e-07
+    },
+    {
+      "case_id": "Case_5_Val",
+      "tx_id": 355098236,
+      "comparison": "A1_vs_A9",
+      "p_fusion_csv": 0.997755,
+      "p_fusion_recomputed": 0.997755,
+      "abs_diff": 2.0000000011677344e-07
+    }
+  ],
+  "discrepancies_corrected_in_markdown": [
+    {
+      "item": "A3 Validation PR-AUC (Table Section 2 & Section 3 line 57)",
+      "old_markdown": "0.8891",
+      "verified_per_seed_ddof1": "0.8857 ± 0.0112 (0.885734)",
+      "csv_matched_per_seed": true,
+      "root_cause": "Manual transcription error in Markdown draft; CSV was already exact."
+    },
+    {
+      "item": "A4 Validation PR-AUC (Table Section 2 & Section 3 line 57)",
+      "old_markdown": "0.9133",
+      "verified_per_seed_ddof1": "0.9099 ± 0.0177 (0.909930)",
+      "csv_matched_per_seed": true,
+      "root_cause": "Manual transcription error in Markdown draft (delta +0.0242 was exact, base means were shifted by +0.0034)."
+    },
+    {
+      "item": "A8 Test Precision Std, Test Recall Std, Test PR-AUC Std (Table Section 2 line 46)",
+      "old_markdown": "Prec ± 0.0163, Rec ± 0.0035, PR-AUC ± 0.0020",
+      "verified_per_seed_ddof1": "Prec ± 0.0291 (0.029079), Rec ± 0.0041 (0.004129), PR-AUC ± 0.0035 (0.003515)",
+      "csv_matched_per_seed": true,
+      "root_cause": "Manual transcription of standard deviations in Markdown table; CSV had exact ddof=1 values."
+    },
+    {
+      "item": "A3, A3_PM, A4, A4_PM, A5_NoEdge Test Precision/Recall/PR-AUC Stds (Table Section 2 lines 38-43)",
+      "old_markdown": "A3 (±0.0724/0.0252/0.0736), A3_PM (±0.0493/0.0172/0.0462), A4 (±0.0566/0.0149/0.0322), A4_PM (±0.0158/0.0144/0.0352), A5_NoEdge (±0.0484/0.0249/0.0152)",
+      "verified_per_seed_ddof1": "A3 (±0.0836/0.0192/0.0526), A3_PM (±0.0633/0.0087/0.0380), A4 (±0.0527/0.0122/0.0639), A4_PM (±0.0427/0.0262/0.0198), A5_NoEdge (±0.0495/0.0182/0.0180)",
+      "csv_matched_per_seed": true,
+      "root_cause": "Regenerated entire Section 2 Markdown table programmatically from verified per-seed ddof=1 summary."
+    },
+    {
+      "item": "A3 / A4 Test FP range in Executive Summary (line 27)",
+      "old_markdown": "287–310 FP của A3/A4",
+      "verified_per_seed_ddof1": "268.4 FP (A3) và 305.8 FP (A4) [bản khớp tham số: 183.4 FP (A3_PM) và 242.4 FP (A4_PM)]",
+      "csv_matched_per_seed": true,
+      "root_cause": "Prose approximation replaced with exact 5-seed mean FP counts."
+    },
+    {
+      "item": "Scientific Claim Discipline (Section 2 line 49 & Section 8)",
+      "old_markdown": "loại bỏ hoàn toàn biến nhiễu kiến trúc và số lượng tham số!",
+      "verified_per_seed_ddof1": "Controls for use_residual=False and parameter count (~227.6k–227.8k) without claiming to eliminate all architectural inductive-bias differences; reinforces non-causal correlation caveat and snapshot-transductive vs strictly real-time distinction.",
+      "csv_matched_per_seed": true,
+      "root_cause": "Aligned scientific claims strictly with Section A3 audit rules."
+    }
+  ],
+  "bundle_integrity_and_equivalence": {
+    "frozen_files_sha256_verified": 55,
+    "all_55_sha256_match": true,
+    "feature_dimension": 165,
+    "nots_feature_ordering_verified": true,
+    "gnn_arcsinh_transform_verified": true,
+    "sage_use_residual": false,
+    "max_abs_probability_diffs_on_reload": {
+      "rf_val": 0.0,
+      "rf_test": 0.0,
+      "xgb_val": 0.0,
+      "xgb_test": 0.0,
+      "sage_val": 1.7881393432617188e-07,
+      "sage_test": 2.384185791015625e-07,
+      "tri_fused_val": 5.364418032005602e-08,
+      "tri_fused_test": 6.249174475114749e-08,
+      "rfs_fused_val": 3.874301912620837e-08,
+      "rfs_fused_test": 5.960464477539063e-08
+    },
+    "zero_binary_prediction_flips_across_all_seeds": true,
+    "per_seed_bundle_records": [
+      {
+        "seed": 42,
+        "tri_fusion_bundle_id": "final-tri_fusion-seed42-8611bc1339eb",
+        "tri_weights": [
+          0.3,
+          0.5,
+          0.2
+        ],
+        "tri_threshold": 0.42,
+        "tri_val_f1": 0.9852216748768473,
+        "tri_test_f1": 0.8006072874493927,
+        "rf_sage_bundle_id": "final-rf_bidir_sage-seed42-0bc9d1d8e584",
+        "rf_sage_weights": [
+          0.75,
+          0.25
+        ],
+        "rf_sage_threshold": 0.44,
+        "rf_sage_val_f1": 0.981094527363184,
+        "rf_sage_test_f1": 0.8241525423728814,
+        "zero_label_flips_val_and_test": true
+      },
+      {
+        "seed": 100,
+        "tri_fusion_bundle_id": "final-tri_fusion-seed100-58e45b7a6775",
+        "tri_weights": [
+          0.3,
+          0.4,
+          0.3
+        ],
+        "tri_threshold": 0.48,
+        "tri_val_f1": 0.9851042701092354,
+        "tri_test_f1": 0.8208640674394099,
+        "rf_sage_bundle_id": "final-rf_bidir_sage-seed100-539215d198a4",
+        "rf_sage_weights": [
+          0.75,
+          0.25
+        ],
+        "rf_sage_threshold": 0.46,
+        "rf_sage_val_f1": 0.9800399201596807,
+        "rf_sage_test_f1": 0.8250401284109149,
+        "zero_label_flips_val_and_test": true
+      },
+      {
+        "seed": 777,
+        "tri_fusion_bundle_id": "final-tri_fusion-seed777-537bd9654e67",
+        "tri_weights": [
+          0.45,
+          0.3,
+          0.25
+        ],
+        "tri_threshold": 0.44,
+        "tri_val_f1": 0.9841269841269841,
+        "tri_test_f1": 0.8225469728601252,
+        "rf_sage_bundle_id": "final-rf_bidir_sage-seed777-20f7293fbf4e",
+        "rf_sage_weights": [
+          0.8,
+          0.2
+        ],
+        "rf_sage_threshold": 0.4,
+        "rf_sage_val_f1": 0.9811320754716981,
+        "rf_sage_test_f1": 0.8245798319327731,
+        "zero_label_flips_val_and_test": true
+      },
+      {
+        "seed": 999,
+        "tri_fusion_bundle_id": "final-tri_fusion-seed999-9018edfdf6ec",
+        "tri_weights": [
+          0.55,
+          0.3,
+          0.15
+        ],
+        "tri_threshold": 0.44,
+        "tri_val_f1": 0.9841897233201581,
+        "tri_test_f1": 0.8107271789582259,
+        "rf_sage_bundle_id": "final-rf_bidir_sage-seed999-4c41e2ea3787",
+        "rf_sage_weights": [
+          0.7,
+          0.3
+        ],
+        "rf_sage_threshold": 0.46,
+        "rf_sage_val_f1": 0.981094527363184,
+        "rf_sage_test_f1": 0.8170534268753373,
+        "zero_label_flips_val_and_test": true
+      },
+      {
+        "seed": 2024,
+        "tri_fusion_bundle_id": "final-tri_fusion-seed2024-551150cdd45a",
+        "tri_weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "tri_threshold": 0.44,
+        "tri_val_f1": 0.9851632047477745,
+        "tri_test_f1": 0.8199791883454735,
+        "rf_sage_bundle_id": "final-rf_bidir_sage-seed2024-643db14702c7",
+        "rf_sage_weights": [
+          0.75,
+          0.25
+        ],
+        "rf_sage_threshold": 0.44,
+        "rf_sage_val_f1": 0.9800796812749004,
+        "rf_sage_test_f1": 0.8267800212539851,
+        "zero_label_flips_val_and_test": true
+      }
+    ]
+  },
+  "regression_tests": {
+    "test_files_discovered": 18,
+    "pre_ui_selector_sync_note": "Initial run hit 5 stale UI/pending-node selectors in tests/test_full_xai_streamlit.py (from earlier merge of Detection+Network tabs, text_input->selectbox refactor, and 100% completed 203,769/203,769 GNNExplainer checkpoint leaving 0 pending nodes). Zero model/bundle/XAI failures.",
+    "total_tests_ran": 91,
+    "passed": 91,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 240.377
+  },
+  "preserved_xai_artifacts": {
+    "week5_bundle_id": "week5-xai-af-seed42-26c2e41d0968",
+    "week5_manifest_sha256": "0e029caff7478171b11c63977661750bedc6bd2b906b5e2f157c540e46eaf7b7",
+    "week5_files_count": 48,
+    "week6_full_xai_files_count": 917,
+    "untouched": true
+  },
+  "ready_for_xai_and_phase_b": true
+}

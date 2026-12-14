@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "steps": {
+    "1_start": {
+      "started": true,
+      "already_running": false,
+      "pid": 34832,
+      "session_id": "mon-dbd4df3dc104",
+      "message": "Started independent monitoring worker (PID 34832, session mon-dbd4df3dc104)."
+    },
+    "2_pid_and_heartbeat": {
+      "pid": 34832,
+      "is_alive": true,
+      "state": "STARTING",
+      "heartbeat_observed": true
+    },
+    "3_4_duplicate_guard": {
+      "started": false,
+      "already_running": true,
+      "passed": true
+    },
+    "5_6_pause": {
+      "signal_ok": true,
+      "state_reached_paused": true
+    },
+    "7_8_resume": {
+      "signal_ok": true,
+      "state_reached_running": true
+    },
+    "9_10_stop": {
+      "signal_ok": true,
+      "process_exited": true,
+      "final_state": "STOPPED"
+    },
+    "11_12_restart": {
+      "started": true,
+      "new_pid": 8352,
+      "restarted_cleanly": true,
+      "stopped_after_restart": true
+    },
+    "reliability_checks": {
+      "processing_job_recovered_count": 1,
+      "explanation_job_recovered_count": 1,
+      "backpressure_enforced": true,
+      "dead_pid_detected_not_alive": true,
+      "wal_mode": "wal",
+      "concurrent_readonly_ok": true
+    }
+  }
+}

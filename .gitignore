@@ -1,3 +1,44 @@
-data
-wandb
-modelDir
+# Local datasets & databases
+data/
+data/*.csv
+*.zip
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Experiment logs & temporary files
+wandb/
+modelDir/
+*.log
+*.tmp
+*.bak
+_local_archive/
+
+# Local report drafts & office documents
+*.docx
+*.doc
+*.pdf
+
+# Oversized local full-dataset XAI cache (>100 MB GitHub limit; kept locally)
+results/week6_full_dataset_xai/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,759 @@
+{
+  "phase": "Phase 5 — Explainable AI for Elliptic Research & Real Bitcoin Mainnet Anomaly Detection",
+  "generated_at_utc": "2026-12-06T21:27:02.260352+00:00",
+  "overall_status": "VERIFIED_XAI_COMPLETE_READY_FOR_WEB_DEMO",
+  "canonical_seed": 42,
+  "canonical_seed_note": "Pre-registered fixed canonical seed (first seed in [42, 100, 777, 999, 2024]); NOT selected by Test F1 (Seed 42 Tri-Fusion Test F1 = 0.8006 is actually the lowest of all 5 seeds).",
+  "existing_artifacts_preserved_100pct": true,
+  "preserved_directory_signatures": {
+    "week5_xai": {
+      "exists": true,
+      "file_count": 48,
+      "total_bytes": 16445548,
+      "manifest_digest_sha256": "ff0be161cca90f71766fe06f853361cfd86669895be878db08d4203c4176a8f0"
+    },
+    "week6_full_dataset_xai": {
+      "exists": true,
+      "file_count": 915,
+      "total_bytes": 4551638619,
+      "manifest_digest_sha256": "9ea2e61e06514742081a7dc81deab22d3da2be9ea5bb424eede7e9026fad4b0c"
+    },
+    "final_model": {
+      "exists": true,
+      "file_count": 64,
+      "total_bytes": 69201944,
+      "manifest_digest_sha256": "69ab12b83273430e658269e4e4fe61d762cab13a55eeb0085221c6d4371ef652"
+    },
+    "real_bitcoin_anomaly_models": {
+      "exists": true,
+      "file_count": 31,
+      "total_bytes": 12677775,
+      "manifest_digest_sha256": "d6098e9efe814452d227ba1410187992eceaf781c380e81c3560e4f14a4c15fa"
+    }
+  },
+  "total_pipeline_runtime_seconds": 45.63,
+  "resource_usage": {
+    "peak_python_heap_ram_mib": 1069.06,
+    "peak_cuda_vram_mib": 769.19
+  },
+  "elliptic_xai_summary": {
+    "official_bundle_id": "final-tri_fusion-seed42-8611bc1339eb",
+    "comparison_bundle_id": "final-rf_bidir_sage-seed42-0bc9d1d8e584",
+    "global_validation_nodes_explained": 512,
+    "local_validation_nodes_explained": 32,
+    "shap_diagnostics": {
+      "rf_max_additivity_abs_error": 1.4432899320127035e-13,
+      "xgb_prob_max_additivity_abs_error": 2.0021564400840575e-07,
+      "xgb_margin_max_additivity_abs_error": 1.0020114132203162e-05,
+      "rf_global_512_runtime_ms": 33178.72,
+      "xgb_prob_global_512_runtime_ms": 9403.177,
+      "train_background_size": 256,
+      "train_background_seed": 42
+    },
+    "max_tri_fusion_val_2989_arithmetic_err": 2.9802322387695312e-08,
+    "max_bidir_sage_ig_feature_completeness_err": 0.035999821087898454,
+    "max_bidir_sage_ig_edge_completeness_err": 5.647083162330091e-05,
+    "cache_stats": {
+      "cached_entries_on_disk": 32,
+      "verified_cache_hit_on_repeat": true
+    }
+  },
+  "bitcoin_mainnet_xai_summary": {
+    "bundle_id": "bitcoin-mainnet-gad-v3-multiday-5seeds",
+    "dataset_version": "bitcoin-mainnet-utxo-gad-v3.0-multiday",
+    "global_validation_txs_explained": 512,
+    "local_validation_case_studies_explained": 32,
+    "out_of_cohort_live_txs_explained": 3,
+    "diagnostics": {
+      "recon_512_max_score_equiv_diff": 8.881784197001252e-16,
+      "recon_512_max_pct_sum_diff": 2.842170943040401e-14,
+      "recon_512_runtime_ms": 33548.606,
+      "iforest_diagnostics": {
+        "treesha_native_output_audited": "raw_sum_tree_path_depth (NOT -score_samples; non-linear 2^(-E[h]/c(n)) link)",
+        "treesha_vs_neg_score_samples_max_diff": 15.45923813819059,
+        "treesha_sum_vs_neg_score_spearman_rho": -0.9999999999999998,
+        "permutation_shap_explained_output": "-isolation_forest.score_samples(X)",
+        "permutation_shap_max_additivity_abs_error": 1.5543122344752192e-15,
+        "batch_size_explained": 512,
+        "total_runtime_ms": 56546.285,
+        "per_tx_runtime_ms": 110.442
+      },
+      "a3_fullonly_compatibility_verified_count": 4,
+      "max_ig_fixed_ref_completeness_err": 0.057371219620108604,
+      "max_ig_joint_completeness_err": 0.014354565180838108,
+      "max_ig_edge_completeness_err": 3.285938873887062e-06
+    },
+    "online_smoke_test": {
+      "status": "PASS",
+      "offline_vs_online_equivalence": {
+        "samples_checked": 5,
+        "max_score_abs_diff": 0.0,
+        "max_reconstruction_pct_abs_diff": 0.0,
+        "max_ig_joint_abs_diff": 0.0
+      },
+      "safety_guards_verified": {
+        "invalid_txid_rejected": true,
+        "coinbase_rejected": true,
+        "missing_feature_rejected": true,
+        "incompatible_schema_rejected": true,
+        "insufficient_context_policy_rejected": true,
+        "unconfirmed_mempool_rejected": true
+      },
+      "live_unconfirmed_mempool_tx_tested": "013015f424c9f6e227aab6e43a6c573610ee2e2974c5c12d55692f71b0bdf764",
+      "out_of_cohort_confirmed_explanations_count": 3,
+      "out_of_cohort_confirmed_explanations": [
+        {
+          "txid": "30a698c18b69ed700c933643814cd841026a42504f2e3b798e6f757e91c7887f",
+          "block_height": 979024,
+          "graphsage_raw_score": 0.23951061069965363,
+          "graphsage_val_percentile": 96.1,
+          "alert_tier": "BROAD_RELATIVE_ALERT (>= Val P95)",
+          "top3_reconstruction_features": [
+            {
+              "feature": "number_of_outputs",
+              "contribution_pct": 17.86,
+              "original_value": 2.0
+            },
+            {
+              "feature": "min_output_sats",
+              "contribution_pct": 14.14,
+              "original_value": 279047675.0
+            },
+            {
+              "feature": "transaction_size_bytes",
+              "contribution_pct": 12.09,
+              "original_value": 405.0
+            }
+          ],
+          "graph_context_coverage": {
+            "subgraph_nodes_2hop": 3,
+            "subgraph_edges_2hop": 2,
+            "parents_1hop_full": 1,
+            "parents_1hop_stub": 0
+          },
+          "first_call_latency_ms": {
+            "api_network_ms": 689.084,
+            "local_db_feature_and_xai_ms": 1172.587,
+            "model_and_xai_only_ms": 1152.014,
+            "end_to_end_ms": 1861.688
+          },
+          "second_call_gnn_cache_hit": true,
+          "second_call_model_and_xai_only_ms": 103.812,
+          "factual_summary_vi": "Giao dịch `30a698c18b69…` có điểm bất thường tái tạo `0.2395` (phân vị tham chiếu Validation `96.10%`, nhóm `BROAD_RELATIVE_ALERT (>= Val P95)`). Hai đặc trưng khó tái tạo nhất là `number_of_outputs` (17.9%) và `min_output_sats` (14.1%), đóng góp tổng cộng `32.0%` vào anomaly score. Ngữ cảnh UTXO 1-hop gồm `1` cha đầy đủ và `0` cha `stub_reference` (chênh lệch điểm so với khi ngắt cạnh UTXO là `-0.0270`). Lưu ý: đây là thước đo độ hiếm kỹ thuật/cấu trúc, không phải xác suất rửa tiền hay bằng chứng vi phạm."
+        },
+        {
+          "txid": "5774daf324bdbfb5860ed336f472dd8aecf6dc96829a71f9349235d4497266f2",
+          "block_height": 979024,
+          "graphsage_raw_score": 0.07805220782756805,
+          "graphsage_val_percentile": 91.7,
+          "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)",
+          "top3_reconstruction_features": [
+            {
+              "feature": "std_output_sats",
+              "contribution_pct": 69.49,
+              "original_value": 0.0
+            },
+            {
+              "feature": "locktime_nonzero",
+              "contribution_pct": 7.67,
+              "original_value": 0.0
+            },
+            {
+              "feature": "observed_ancestor_2hop_count_at_cutoff",
+              "contribution_pct": 5.53,
+              "original_value": 2.0
+            }
+          ],
+          "graph_context_coverage": {
+            "subgraph_nodes_2hop": 3,
+            "subgraph_edges_2hop": 2,
+            "parents_1hop_full": 1,
+            "parents_1hop_stub": 0
+          },
+          "first_call_latency_ms": {
+            "api_network_ms": 372.06,
+            "local_db_feature_and_xai_ms": 1538.359,
+            "model_and_xai_only_ms": 1518.619,
+            "end_to_end_ms": 1910.439
+          },
+          "second_call_gnn_cache_hit": true,
+          "second_call_model_and_xai_only_ms": 77.033,
+          "factual_summary_vi": "Giao dịch `5774daf324bd…` có điểm bất thường tái tạo `0.0781` (phân vị tham chiếu Validation `91.70%`, nhóm `WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)`). Hai đặc trưng khó tái tạo nhất là `std_output_sats` (69.5%) và `locktime_nonzero` (7.7%), đóng góp tổng cộng `77.2%` vào anomaly score. Ngữ cảnh UTXO 1-hop gồm `1` cha đầy đủ và `0` cha `stub_reference` (chênh lệch điểm so với khi ngắt cạnh UTXO là `-0.0785`). Lưu ý: đây là thước đo độ hiếm kỹ thuật/cấu trúc, không phải xác suất rửa tiền hay bằng chứng vi phạm."
+        },
+        {
+          "txid": "6c15a1b71d8077126d3e8074ca8969aa0d35e322aecf1cadaa76bd42577e291b",
+          "block_height": 979024,
+          "graphsage_raw_score": 0.030178317800164223,
+          "graphsage_val_percentile": 86.1,
+          "alert_tier": "WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)",
+          "top3_reconstruction_features": [
+            {
+              "feature": "min_output_sats",
+              "contribution_pct": 21.48,
+              "original_value": 10795362.0
+            },
+            {
+              "feature": "rbf_signaled",
+              "contribution_pct": 12.74,
+              "original_value": 1.0
+            },
+            {
+              "feature": "observed_ancestor_2hop_count_at_cutoff",
+              "contribution_pct": 9.42,
+              "original_value": 2.0
+            }
+          ],
+          "graph_context_coverage": {
+            "subgraph_nodes_2hop": 3,
+            "subgraph_edges_2hop": 2,
+            "parents_1hop_full": 1,
+            "parents_1hop_stub": 0
+          },
+          "first_call_latency_ms": {
+            "api_network_ms": 372.015,
+            "local_db_feature_and_xai_ms": 1294.291,
+            "model_and_xai_only_ms": 1273.219,
+            "end_to_end_ms": 1666.328
+          },
+          "second_call_gnn_cache_hit": true,
+          "second_call_model_and_xai_only_ms": 73.285,
+          "factual_summary_vi": "Giao dịch `6c15a1b71d80…` có điểm bất thường tái tạo `0.0302` (phân vị tham chiếu Validation `86.10%`, nhóm `WITHIN_TYPICAL_REFERENCE_RANGE (< Val P95)`). Hai đặc trưng khó tái tạo nhất là `min_output_sats` (21.5%) và `rbf_signaled` (12.7%), đóng góp tổng cộng `34.2%` vào anomaly score. Ngữ cảnh UTXO 1-hop gồm `1` cha đầy đủ và `0` cha `stub_reference` (chênh lệch điểm so với khi ngắt cạnh UTXO là `-0.1234`). Lưu ý: đây là thước đo độ hiếm kỹ thuật/cấu trúc, không phải xác suất rửa tiền hay bằng chứng vi phạm."
+        }
+      ]
+    },
+    "cache_stats": {
+      "cached_entries_on_disk": 35,
+      "online_smoke_cache_stats": {
+        "cache_dir": "C:\\Users\\Admin\\Elliptic-GNN\\results\\final_xai\\cache\\bitcoin_mainnet",
+        "hits": 3,
+        "misses": 3,
+        "writes": 3,
+        "failures": 0,
+        "hit_rate": 0.5
+      }
+    }
+  },
+  "fidelity_20pct_highlights": [
+    {
+      "branch": "Elliptic_Supervised",
+      "model": "Elliptic_RF_Tuned",
+      "explanation_method": "TreeSHAP_Probability",
+      "perturbation_mode": "mask_target_features_to_train_mean_0",
+      "budget_pct": 20,
+      "features_perturbed_k": 33,
+      "sample_count": 32,
+      "top_mean_signed_change": -0.380078125,
+      "top_mean_abs_change_fidelity_plus": 0.391484375,
+      "random_mean_abs_change": 0.22010546875,
+      "random_std_abs_change": 0.0094193125920648,
+      "bottom_mean_abs_change": 0.036171875,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 0.309453125,
+      "top_vs_random_ratio": 1.778621754485598,
+      "sample_win_rate_vs_random": 0.875,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Elliptic_Supervised",
+      "model": "Elliptic_XGB_Tuned",
+      "explanation_method": "TreeSHAP_Interventional_Prob",
+      "perturbation_mode": "mask_target_features_to_train_mean_0",
+      "budget_pct": 20,
+      "features_perturbed_k": 33,
+      "sample_count": 32,
+      "top_mean_signed_change": -0.5091660238251734,
+      "top_mean_abs_change_fidelity_plus": 0.5099463507851851,
+      "random_mean_abs_change": 0.2215485320747575,
+      "random_std_abs_change": 0.0356129609258961,
+      "bottom_mean_abs_change": 0.0096610873870304,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 0.1730233198047699,
+      "top_vs_random_ratio": 2.301736536052123,
+      "sample_win_rate_vs_random": 0.96875,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Elliptic_Supervised",
+      "model": "Elliptic_BiDir_GraphSAGE",
+      "explanation_method": "Integrated_Gradients_Feature",
+      "perturbation_mode": "mask_target_features_to_train_mean_0",
+      "budget_pct": 20,
+      "features_perturbed_k": 33,
+      "sample_count": 32,
+      "top_mean_signed_change": -0.3239919911734432,
+      "top_mean_abs_change_fidelity_plus": 0.3285030961083066,
+      "random_mean_abs_change": 0.1085950080197335,
+      "random_std_abs_change": 0.0382853210274823,
+      "bottom_mean_abs_change": 0.0070134887369022,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 0.1154607454604956,
+      "top_vs_random_ratio": 3.025029438264898,
+      "sample_win_rate_vs_random": 0.71875,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Elliptic_Supervised",
+      "model": "Elliptic_BiDir_GraphSAGE",
+      "explanation_method": "BiDir_GNNExplainer_FeatureMask",
+      "perturbation_mode": "mask_target_features_to_train_mean_0",
+      "budget_pct": 20,
+      "features_perturbed_k": 33,
+      "sample_count": 32,
+      "top_mean_signed_change": -0.3617113948068891,
+      "top_mean_abs_change_fidelity_plus": 0.4154769136196137,
+      "random_mean_abs_change": 0.1085950071412526,
+      "random_std_abs_change": 0.0382853207148522,
+      "bottom_mean_abs_change": 0.0309558725703027,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 0.1668181586371702,
+      "top_vs_random_ratio": 3.825930165271697,
+      "sample_win_rate_vs_random": 0.78125,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Elliptic_Supervised",
+      "model": "Elliptic_Tri_Fusion",
+      "explanation_method": "Weighted_Tabular_TreeSHAP",
+      "perturbation_mode": "mask_target_features_to_train_mean_0",
+      "budget_pct": 20,
+      "features_perturbed_k": 33,
+      "sample_count": 32,
+      "top_mean_signed_change": -0.4322669939118786,
+      "top_mean_abs_change_fidelity_plus": 0.4360919648672134,
+      "random_mean_abs_change": 0.1881809634456738,
+      "random_std_abs_change": 0.0242420905316617,
+      "bottom_mean_abs_change": 0.020244287518788,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 0.1911034649322191,
+      "top_vs_random_ratio": 2.317407440594326,
+      "sample_win_rate_vs_random": 1.0,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_GraphSAGE_AE",
+      "explanation_method": "Reconstruction_SqError_Contribution",
+      "perturbation_mode": "joint_input_and_ref_to_train_median",
+      "budget_pct": 20,
+      "features_perturbed_k": 6,
+      "sample_count": 32,
+      "top_mean_signed_change": 0.0150505349538434,
+      "top_mean_abs_change_fidelity_plus": 1.748444088991164,
+      "random_mean_abs_change": 2.194540068392871,
+      "random_std_abs_change": 0.22536562893867,
+      "bottom_mean_abs_change": 1.4696074675212003,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 4.805290499145485,
+      "top_vs_random_ratio": 0.7967246140425238,
+      "sample_win_rate_vs_random": 0.125,
+      "faithful_vs_random": false
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_GraphSAGE_AE",
+      "explanation_method": "Integrated_Gradients_JointScore",
+      "perturbation_mode": "joint_input_and_ref_to_train_median",
+      "budget_pct": 20,
+      "features_perturbed_k": 6,
+      "sample_count": 32,
+      "top_mean_signed_change": 1.1973762378293031,
+      "top_mean_abs_change_fidelity_plus": 2.1665339410501474,
+      "random_mean_abs_change": 2.194540068392871,
+      "random_std_abs_change": 0.22536562893867,
+      "bottom_mean_abs_change": 0.0987524399533867,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 2.858244627699605,
+      "top_vs_random_ratio": 0.9872382702206786,
+      "sample_win_rate_vs_random": 0.65625,
+      "faithful_vs_random": false
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_GraphSAGE_AE",
+      "explanation_method": "Integrated_Gradients_FixedRef",
+      "perturbation_mode": "encoder_input_only_fixed_ref_to_train_median",
+      "budget_pct": 20,
+      "features_perturbed_k": 6,
+      "sample_count": 32,
+      "top_mean_signed_change": 12.163611076572124,
+      "top_mean_abs_change_fidelity_plus": 12.163611076572124,
+      "random_mean_abs_change": 1.7004514572990956,
+      "random_std_abs_change": 0.410771660068856,
+      "bottom_mean_abs_change": 0.0800953907892108,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 0.4540024634916335,
+      "top_vs_random_ratio": 7.153165722173652,
+      "sample_win_rate_vs_random": 1.0,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_GraphSAGE_AE",
+      "explanation_method": "ScalarScore_GNNExplainer_Mask",
+      "perturbation_mode": "encoder_input_only_fixed_ref_to_train_median",
+      "budget_pct": 20,
+      "features_perturbed_k": 6,
+      "sample_count": 32,
+      "top_mean_signed_change": 12.109920088663785,
+      "top_mean_abs_change_fidelity_plus": 12.109920088663785,
+      "random_mean_abs_change": 1.7004514572990956,
+      "random_std_abs_change": 0.410771660068856,
+      "bottom_mean_abs_change": 0.1087704872370523,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 1.1182971890484623,
+      "top_vs_random_ratio": 7.121591173145584,
+      "sample_win_rate_vs_random": 0.875,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_IsolationForest",
+      "explanation_method": "PermutationSHAP_ExactScore",
+      "perturbation_mode": "replace_features_with_train_median",
+      "budget_pct": 20,
+      "features_perturbed_k": 6,
+      "sample_count": 32,
+      "top_mean_signed_change": -0.0799695129601914,
+      "top_mean_abs_change_fidelity_plus": 0.0802830801438149,
+      "random_mean_abs_change": 0.02244570792986,
+      "random_std_abs_change": 0.0021745523132588,
+      "bottom_mean_abs_change": 0.0048818276485335,
+      "insertion_keep_topk_mean_abs_gap_fidelity_minus": 0.0595408826548629,
+      "top_vs_random_ratio": 3.5767675670862893,
+      "sample_win_rate_vs_random": 0.75,
+      "faithful_vs_random": true
+    }
+  ],
+  "edge_fidelity_20pct_highlights": [
+    {
+      "branch": "Elliptic_Supervised",
+      "model": "Elliptic_BiDir_GraphSAGE",
+      "explanation_method": "Directional_Edge_IG",
+      "perturbation_mode": "direct_directional_message_deletion_fixed_features",
+      "budget_pct": 20,
+      "evaluated_nodes": 32,
+      "skipped_zero_edge_nodes": 0,
+      "top_mean_signed_score_change": 0.0042442436115379,
+      "top_mean_abs_score_change": 0.2132809067243215,
+      "random_mean_abs_score_change": 0.0825819509194161,
+      "random_std_abs_score_change": 0.0447867629217378,
+      "bottom_mean_abs_score_change": 0.0075374276007096,
+      "score_increase_count": 17,
+      "score_decrease_count": 15,
+      "top_vs_random_ratio": 2.582657643102208,
+      "sample_win_rate_vs_random": 0.9375,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Elliptic_Supervised",
+      "model": "Elliptic_BiDir_GraphSAGE",
+      "explanation_method": "BiDir_GNNExplainer_EdgeMask",
+      "perturbation_mode": "direct_directional_message_deletion_fixed_features",
+      "budget_pct": 20,
+      "evaluated_nodes": 32,
+      "skipped_zero_edge_nodes": 0,
+      "top_mean_signed_score_change": 0.0272377770397724,
+      "top_mean_abs_score_change": 0.035119663030855,
+      "random_mean_abs_score_change": 0.0825819509588654,
+      "random_std_abs_score_change": 0.0447867631277863,
+      "bottom_mean_abs_score_change": 0.0544248667961255,
+      "score_increase_count": 17,
+      "score_decrease_count": 15,
+      "top_vs_random_ratio": 0.4252704449710603,
+      "sample_win_rate_vs_random": 0.28125,
+      "faithful_vs_random": false
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_Causal_GraphSAGE_AE",
+      "explanation_method": "Causal_Edge_IG",
+      "perturbation_mode": "direct_message_passing_only_fixed_features",
+      "budget_pct": 20,
+      "evaluated_nodes": 32,
+      "skipped_zero_edge_nodes": 0,
+      "top_mean_signed_score_change": 0.0794545274002302,
+      "top_mean_abs_score_change": 0.0794547732693899,
+      "random_mean_abs_score_change": 0.0257779516628943,
+      "random_std_abs_score_change": 0.0207939433128866,
+      "bottom_mean_abs_score_change": 0.0020544126273307,
+      "score_increase_count": 27,
+      "score_decrease_count": 3,
+      "top_vs_random_ratio": 3.082276447269466,
+      "sample_win_rate_vs_random": 0.4375,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_Causal_GraphSAGE_AE",
+      "explanation_method": "Causal_Edge_IG",
+      "perturbation_mode": "end_to_end_edge_and_graph_derived_features",
+      "budget_pct": 20,
+      "evaluated_nodes": 32,
+      "skipped_zero_edge_nodes": 0,
+      "top_mean_signed_score_change": -0.0533350531004543,
+      "top_mean_abs_score_change": 0.3799238286919717,
+      "random_mean_abs_score_change": 0.3124201448496023,
+      "random_std_abs_score_change": 0.0146420182341315,
+      "bottom_mean_abs_score_change": 0.2483075224336062,
+      "score_increase_count": 16,
+      "score_decrease_count": 16,
+      "top_vs_random_ratio": 1.2160670012968124,
+      "sample_win_rate_vs_random": 0.4375,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_Causal_GraphSAGE_AE",
+      "explanation_method": "Leave_One_Out_Edge_Delta",
+      "perturbation_mode": "direct_message_passing_only_fixed_features",
+      "budget_pct": 20,
+      "evaluated_nodes": 32,
+      "skipped_zero_edge_nodes": 0,
+      "top_mean_signed_score_change": 0.0794545274002302,
+      "top_mean_abs_score_change": 0.0794547732693899,
+      "random_mean_abs_score_change": 0.0257779516628943,
+      "random_std_abs_score_change": 0.0207939433128866,
+      "bottom_mean_abs_score_change": 0.0020544126273307,
+      "score_increase_count": 27,
+      "score_decrease_count": 3,
+      "top_vs_random_ratio": 3.082276447269466,
+      "sample_win_rate_vs_random": 0.4375,
+      "faithful_vs_random": true
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "model": "Bitcoin_Causal_GraphSAGE_AE",
+      "explanation_method": "ScalarScore_GNNExplainer_EdgeMask",
+      "perturbation_mode": "direct_message_passing_only_fixed_features",
+      "budget_pct": 20,
+      "evaluated_nodes": 32,
+      "skipped_zero_edge_nodes": 0,
+      "top_mean_signed_score_change": 0.0760815287540026,
+      "top_mean_abs_score_change": 0.0760817746231623,
+      "random_mean_abs_score_change": 0.0257779516628943,
+      "random_std_abs_score_change": 0.0207939433128866,
+      "bottom_mean_abs_score_change": 0.0054274112735583,
+      "score_increase_count": 27,
+      "score_decrease_count": 3,
+      "top_vs_random_ratio": 2.9514282444976825,
+      "sample_win_rate_vs_random": 0.28125,
+      "faithful_vs_random": true
+    }
+  ],
+  "stability_highlights": [
+    {
+      "stability_type": "explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",
+      "branch": "Elliptic_Supervised",
+      "method": "Elliptic_RF_TreeSHAP",
+      "samples_evaluated": 12,
+      "seed_runs": 3,
+      "topk_k": 10,
+      "feature_topk_jaccard_mean": 1.0,
+      "feature_topk_jaccard_std": 0.0,
+      "edge_topk_jaccard_mean": NaN,
+      "spearman_rank_corr_mean": 1.0,
+      "spearman_rank_corr_std": 0.0,
+      "gini_sparsity_mean": 0.734699195249967
+    },
+    {
+      "stability_type": "explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",
+      "branch": "Elliptic_Supervised",
+      "method": "Elliptic_XGB_TreeSHAP_Prob",
+      "samples_evaluated": 12,
+      "seed_runs": 3,
+      "topk_k": 10,
+      "feature_topk_jaccard_mean": 1.0,
+      "feature_topk_jaccard_std": 0.0,
+      "edge_topk_jaccard_mean": NaN,
+      "spearman_rank_corr_mean": 1.0,
+      "spearman_rank_corr_std": 0.0,
+      "gini_sparsity_mean": 0.7410399958505692
+    },
+    {
+      "stability_type": "explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",
+      "branch": "Elliptic_Supervised",
+      "method": "Elliptic_BiDirSAGE_IG_Feature",
+      "samples_evaluated": 12,
+      "seed_runs": 3,
+      "topk_k": 10,
+      "feature_topk_jaccard_mean": 1.0,
+      "feature_topk_jaccard_std": 0.0,
+      "edge_topk_jaccard_mean": 1.0,
+      "spearman_rank_corr_mean": 1.0,
+      "spearman_rank_corr_std": 0.0,
+      "gini_sparsity_mean": 0.6799828681201431
+    },
+    {
+      "stability_type": "explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "Bitcoin_GraphSAGE_Reconstruction",
+      "samples_evaluated": 12,
+      "seed_runs": 3,
+      "topk_k": 5,
+      "feature_topk_jaccard_mean": 1.0,
+      "feature_topk_jaccard_std": 0.0,
+      "edge_topk_jaccard_mean": NaN,
+      "spearman_rank_corr_mean": 1.0,
+      "spearman_rank_corr_std": 0.0,
+      "gini_sparsity_mean": 0.7674291067640131
+    },
+    {
+      "stability_type": "explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "Bitcoin_GraphSAGE_Joint_IG",
+      "samples_evaluated": 12,
+      "seed_runs": 3,
+      "topk_k": 5,
+      "feature_topk_jaccard_mean": 1.0,
+      "feature_topk_jaccard_std": 0.0,
+      "edge_topk_jaccard_mean": 1.0,
+      "spearman_rank_corr_mean": 1.0,
+      "spearman_rank_corr_std": 0.0,
+      "gini_sparsity_mean": 0.6029469153522845
+    },
+    {
+      "stability_type": "explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",
+      "branch": "Elliptic_Supervised",
+      "method": "Elliptic_BiDirSAGE_GNNExplainer",
+      "samples_evaluated": 12,
+      "seed_runs": 3,
+      "topk_k": 10,
+      "feature_topk_jaccard_mean": 1.0,
+      "feature_topk_jaccard_std": 0.0,
+      "edge_topk_jaccard_mean": 1.0,
+      "spearman_rank_corr_mean": 1.0,
+      "spearman_rank_corr_std": 0.0,
+      "gini_sparsity_mean": 0.309899777312597
+    },
+    {
+      "stability_type": "explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "Bitcoin_ScalarScore_GNNExplainer",
+      "samples_evaluated": 12,
+      "seed_runs": 3,
+      "topk_k": 5,
+      "feature_topk_jaccard_mean": 1.0,
+      "feature_topk_jaccard_std": 0.0,
+      "edge_topk_jaccard_mean": 1.0,
+      "spearman_rank_corr_mean": 1.0,
+      "spearman_rank_corr_std": 5.629858277757081e-17,
+      "gini_sparsity_mean": 0.5146184377455304
+    },
+    {
+      "stability_type": "explainer_seed_stability (seeds 17, 42, 2026 on Seed-42 checkpoint)",
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "Bitcoin_IsolationForest_PermutationSHAP",
+      "samples_evaluated": 12,
+      "seed_runs": 3,
+      "topk_k": 5,
+      "feature_topk_jaccard_mean": 0.783068783068783,
+      "feature_topk_jaccard_std": 0.183704261017438,
+      "edge_topk_jaccard_mean": NaN,
+      "spearman_rank_corr_mean": 0.9526685660018992,
+      "spearman_rank_corr_std": 0.0202672223619881,
+      "gini_sparsity_mean": 0.4897657276619627
+    },
+    {
+      "stability_type": "cross_training_seed_model_stability (Seed 42 vs Seed 100 frozen checkpoints)",
+      "branch": "Elliptic_Supervised",
+      "method": "Elliptic_RF_TreeSHAP_Seed42_vs_Seed100",
+      "samples_evaluated": 32,
+      "seed_runs": 2,
+      "topk_k": 10,
+      "feature_topk_jaccard_mean": 0.7791375291375292,
+      "feature_topk_jaccard_std": 0.1074938545534078,
+      "edge_topk_jaccard_mean": NaN,
+      "spearman_rank_corr_mean": 0.8885502097080118,
+      "spearman_rank_corr_std": 0.0372734811854793,
+      "gini_sparsity_mean": 0.7234174360337524
+    },
+    {
+      "stability_type": "cross_training_seed_model_stability (Seed 42 vs Seed 100 frozen checkpoints)",
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "Bitcoin_GraphSAGE_Reconstruction_Seed42_vs_Seed100",
+      "samples_evaluated": 32,
+      "seed_runs": 2,
+      "topk_k": 5,
+      "feature_topk_jaccard_mean": 0.5868055555555555,
+      "feature_topk_jaccard_std": 0.305343104469017,
+      "edge_topk_jaccard_mean": NaN,
+      "spearman_rank_corr_mean": 0.5427136752136752,
+      "spearman_rank_corr_std": 0.2765089291503401,
+      "gini_sparsity_mean": 0.7455271616245582
+    }
+  ],
+  "runtime_highlights": [
+    {
+      "branch": "Elliptic_Supervised",
+      "method": "RF_TreeSHAP_Probability",
+      "samples_evaluated": 512,
+      "total_runtime_ms": 33178.72,
+      "mean_per_sample_ms": 64.8022,
+      "median_per_sample_ms": 64.8022,
+      "p95_per_sample_ms": 64.8022
+    },
+    {
+      "branch": "Elliptic_Supervised",
+      "method": "XGB_TreeSHAP_Interventional_Prob",
+      "samples_evaluated": 512,
+      "total_runtime_ms": 9403.177,
+      "mean_per_sample_ms": 18.3656,
+      "median_per_sample_ms": 18.3656,
+      "p95_per_sample_ms": 18.3656
+    },
+    {
+      "branch": "Elliptic_Supervised",
+      "method": "BiDir_GraphSAGE_Feature_and_Edge_IG",
+      "samples_evaluated": 32,
+      "total_runtime_ms": 11528.309,
+      "mean_per_sample_ms": 360.2597,
+      "median_per_sample_ms": 357.421,
+      "p95_per_sample_ms": 399.9631
+    },
+    {
+      "branch": "Elliptic_Supervised",
+      "method": "BiDir_GraphSAGE_Custom_GNNExplainer",
+      "samples_evaluated": 32,
+      "total_runtime_ms": 29828.464,
+      "mean_per_sample_ms": 932.1395,
+      "median_per_sample_ms": 939.129,
+      "p95_per_sample_ms": 978.7493
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "GraphSAGE_AE_Direct_Reconstruction_26d",
+      "samples_evaluated": 512,
+      "total_runtime_ms": 33548.606,
+      "mean_per_sample_ms": 65.5246,
+      "median_per_sample_ms": 65.5246,
+      "p95_per_sample_ms": 65.5246
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "IsolationForest_PermutationSHAP_ExactScore",
+      "samples_evaluated": 512,
+      "total_runtime_ms": 56546.285,
+      "mean_per_sample_ms": 110.442,
+      "median_per_sample_ms": 110.442,
+      "p95_per_sample_ms": 110.442
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "Causal_GraphSAGE_Feature_and_Edge_IG",
+      "samples_evaluated": 32,
+      "total_runtime_ms": 16372.915,
+      "mean_per_sample_ms": 511.6536,
+      "median_per_sample_ms": 482.308,
+      "p95_per_sample_ms": 778.7234
+    },
+    {
+      "branch": "Bitcoin_Mainnet_Unsupervised",
+      "method": "Causal_GraphSAGE_ScalarScore_GNNExplainer",
+      "samples_evaluated": 32,
+      "total_runtime_ms": 18595.63,
+      "mean_per_sample_ms": 581.1134,
+      "median_per_sample_ms": 575.419,
+      "p95_per_sample_ms": 629.4419
+    }
+  ],
+  "test_suite_results": {
+    "status": "PASS",
+    "total_tests": 111,
+    "passed": 111,
+    "failed": 0,
+    "errors": 0,
+    "test_modules": 21,
+    "elapsed_seconds": 256.55
+  }
+}

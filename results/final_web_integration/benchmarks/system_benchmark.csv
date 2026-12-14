@@ -1,0 +1,11 @@
+metric,n,mean,median,p95
+API Fetch Latency (ms),3,488.172,390.01,665.94
+Model-Only Inference Latency (ms),25,35.296,33.336,40.012
+Online XAI Model+IG Latency Cold (ms),3,1071.162,1072.37,1117.879
+Online XAI Cache-Hit Latency Warm (ms),3,67.657,68.215,68.944
+End-to-End Live XAI Latency incl. API (ms),3,1732.227,1631.833,1916.754
+Dashboard SQLite Paginated Query Time (ms),1,25.161,25.161,25.161
+Queue Scoring Throughput (txs/sec),1,3.597,3.597,3.597
+Peak Python Heap RAM (MiB),1,1069.01,1069.01,1069.01
+Peak CUDA VRAM (MiB),1,769.19,769.19,769.19
+SQLite Database Size (MB),1,42.96,42.96,42.96

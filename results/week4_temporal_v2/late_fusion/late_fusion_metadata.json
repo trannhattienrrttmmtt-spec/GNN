@@ -1,0 +1,131 @@
+{
+  "alpha_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "alpha_selection": "maximize Validation Illicit F1; ties by higher Validation PR-AUC, then smaller alpha; threshold separately selected on Validation via project threshold grid",
+  "created_utc": "2026-11-06T23:18:45.064507+00:00",
+  "experiment": "Week 4 late fusion; seed 42; exploratory/post-hoc because Test was previously observed",
+  "feature_dim": 166,
+  "feature_mode": "AF",
+  "gnn_checkpoint_metadata": {
+    "GAT": {
+      "checkpoint_selection_metric": "validation_f1",
+      "feature_mode": "AF",
+      "hidden_channels": 96,
+      "in_channels": 166,
+      "model_type": "gat",
+      "preprocessing_fit_split": "Train",
+      "seed": 42,
+      "temporal_safe": true,
+      "threshold": 0.54,
+      "threshold_source": "Validation steps 31-34; threshold selected by Illicit F1",
+      "val_f1": 0.8112798264642083
+    },
+    "GraphSAGE": {
+      "checkpoint_selection_metric": "validation_f1",
+      "feature_mode": "AF",
+      "hidden_channels": 96,
+      "in_channels": 166,
+      "model_type": "sage",
+      "preprocessing_fit_split": "Train",
+      "seed": 42,
+      "temporal_safe": true,
+      "threshold": 0.44000000000000006,
+      "threshold_source": "Validation steps 31-34; threshold selected by Illicit F1",
+      "val_f1": 0.8290840415486308
+    }
+  },
+  "gnn_checkpoints": {
+    "GAT": "checkpoints\\week4_temporal_v2\\AF_gat_seed42.pt",
+    "GraphSAGE": "checkpoints\\week4_temporal_v2\\AF_sage_seed42.pt"
+  },
+  "node_order_and_labels": "data_loader.py order; Licit=0, Illicit=1, Unknown=-1; Unknown excluded from supervised metrics",
+  "preprocessing": "StandardScaler fit only on labeled Train nodes; matches run_baselines.py and GNN checkpoint scaler metadata",
+  "rf": {
+    "artifact_before_experiment": "not found; reconstructed fresh from documented Week-3 config",
+    "configuration": {
+      "class_weight": "balanced_subsample",
+      "max_depth": 16,
+      "n_estimators": 200,
+      "n_jobs": -1,
+      "random_state": 42
+    },
+    "saved_artifact": "results\\week4_temporal_v2\\late_fusion\\rf_af_seed42_reconstructed.joblib",
+    "trained_seconds": 2.1825978999999993,
+    "week3_metrics_reference": {
+      "FN_Missed": 302,
+      "FP_FalseAlarm": 119,
+      "Features": "AF",
+      "Illicit_F1": 0.7877,
+      "Illicit_Precision": 0.8678,
+      "Illicit_Recall": 0.7211,
+      "Macro_F1": 0.8871,
+      "Model": "Random Forest",
+      "PR_AUC": 0.7909,
+      "ROC_AUC": 0.9317,
+      "TP_Illicit": 781,
+      "Threshold": 0.44,
+      "Time_s": 2.41,
+      "Val_F1": 0.9742
+    },
+    "week3_reproduction_val_f1_delta": 6.349206349232084e-06,
+    "week3_reproduction_val_threshold_delta": 5.551115123125783e-17
+  },
+  "seed": 42,
+  "selected_fusions": {
+    "GAT": {
+      "alpha": 0.3,
+      "threshold": 0.44000000000000006,
+      "val_f1": 0.9762845849802372,
+      "val_pr_auc": 0.9911415478830192,
+      "val_precision": 0.9801587301587301,
+      "val_recall": 0.9724409448818898
+    },
+    "GraphSAGE": {
+      "alpha": 0.05,
+      "threshold": 0.44000000000000006,
+      "val_f1": 0.9752229930624381,
+      "val_pr_auc": 0.992272200651399,
+      "val_precision": 0.9820359281437125,
+      "val_recall": 0.968503937007874
+    }
+  },
+  "software": {
+    "device": "cuda",
+    "numpy": "1.26.4",
+    "torch": "2.1.0+cu118"
+  },
+  "split": {
+    "test": "time_step>=35",
+    "train": "time_step<=30",
+    "validation": "31<=time_step<=34"
+  },
+  "test_protocol": "Test predictions/metrics computed only after all selected alpha and threshold values were locked on Validation; no unselected alpha Test metrics",
+  "validation_complementarity": {
+    "GAT": {
+      "GNN_standalone_threshold": 0.54,
+      "GNN_true_positives_among_RF_missed": 3,
+      "RF_missed_illicit_count": 17,
+      "RF_vs_GNN_probability_Pearson_correlation": 0.8092703780348637
+    },
+    "GraphSAGE": {
+      "GNN_standalone_threshold": 0.44000000000000006,
+      "GNN_true_positives_among_RF_missed": 3,
+      "RF_missed_illicit_count": 17,
+      "RF_vs_GNN_probability_Pearson_correlation": 0.8374237430544854
+    }
+  },
+  "validation_probability_correlation": {
+    "GAT": 0.8092703780348637,
+    "GraphSAGE": 0.8374237430544854
+  }
+}

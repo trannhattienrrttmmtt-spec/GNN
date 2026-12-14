@@ -1,0 +1,9 @@
+branch,method,samples_evaluated,total_runtime_ms,mean_per_sample_ms,median_per_sample_ms,p95_per_sample_ms
+Elliptic_Supervised,RF_TreeSHAP_Probability,512,33178.72,64.8022,64.8022,64.8022
+Elliptic_Supervised,XGB_TreeSHAP_Interventional_Prob,512,9403.177,18.3656,18.3656,18.3656
+Elliptic_Supervised,BiDir_GraphSAGE_Feature_and_Edge_IG,32,11528.309,360.2597,357.421,399.9631
+Elliptic_Supervised,BiDir_GraphSAGE_Custom_GNNExplainer,32,29828.464,932.1395,939.129,978.7493
+Bitcoin_Mainnet_Unsupervised,GraphSAGE_AE_Direct_Reconstruction_26d,512,33548.606,65.5246,65.5246,65.5246
+Bitcoin_Mainnet_Unsupervised,IsolationForest_PermutationSHAP_ExactScore,512,56546.285,110.442,110.442,110.442
+Bitcoin_Mainnet_Unsupervised,Causal_GraphSAGE_Feature_and_Edge_IG,32,16372.915,511.6536,482.308,778.7234
+Bitcoin_Mainnet_Unsupervised,Causal_GraphSAGE_ScalarScore_GNNExplainer,32,18595.63,581.1134,575.419,629.4419
